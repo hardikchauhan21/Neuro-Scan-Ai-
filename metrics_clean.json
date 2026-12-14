@@ -1,0 +1,50 @@
+{
+  "all": {
+    "n": 393,
+    "accuracy": 0.9644,
+    "precision": 0.9717,
+    "recall": 0.9841,
+    "f1": 0.9778,
+    "specificity": 0.8861,
+    "balanced_accuracy": 0.9351,
+    "baseline_accuracy": 0.799,
+    "confusion_matrix": {
+      "tn": 70,
+      "fp": 9,
+      "fn": 5,
+      "tp": 309
+    }
+  },
+  "brain": {
+    "n": 273,
+    "accuracy": 0.9963,
+    "precision": 1.0,
+    "recall": 0.9955,
+    "f1": 0.9977,
+    "specificity": 1.0,
+    "balanced_accuracy": 0.9977,
+    "baseline_accuracy": 0.8059,
+    "confusion_matrix": {
+      "tn": 53,
+      "fp": 0,
+      "fn": 1,
+      "tp": 219
+    }
+  },
+  "breast": {
+    "n": 120,
+    "accuracy": 0.8917,
+    "precision": 0.9091,
+    "recall": 0.9574,
+    "f1": 0.9326,
+    "specificity": 0.6538,
+    "balanced_accuracy": 0.8056,
+    "baseline_accuracy": 0.7833,
+    "confusion_matrix": {
+      "tn": 17,
+      "fp": 9,
+      "fn": 4,
+      "tp": 90
+    }
+  }
+}
