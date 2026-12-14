@@ -39,6 +39,11 @@
 ## 5. Automated tests (tests/test_api.py)
 - 8 pytest tests: health check, a valid PNG, a NIfTI volume, and five kinds of bad upload. Run `pytest -q`.
 
+## 6. Leakage check and honest metrics (scripts/check_leakage.py, evaluate.py, metrics.py)
+- `scripts/check_leakage.py` hashes every scan (64-bit dHash) and flags test scans that are near-duplicates of a training scan (within 6 bits). It writes `merged_dataset/leakage_report.json` and a cleaned test list.
+- `python evaluate.py --clean` scores the model only on test scans with no near-duplicate in training.
+- Metrics now include specificity, balanced accuracy and the always-predict-the-majority-class baseline, overall and per organ.
+
 ## Remaining limits (data, not code)
 - The public datasets carry no patient IDs, so two scans of one patient could fall in both train and test.
 - Two public datasets only; a different scanner or hospital could shift performance (data drift).
