@@ -527,7 +527,7 @@ body {
 @media (max-width: 640px) {
   .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
   .page-container { padding: 16px; }
-  .main-content { margin-left: 0; }
+  .main-content { margin-left: 0; padding-bottom: 60px; }
 }
 
 /* ==============================

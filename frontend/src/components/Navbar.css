@@ -86,5 +86,5 @@
 
 @media (max-width: 768px) {
   .navbar { padding: 14px 16px; }
-  .search-box { display: none; }
+  .navbar-right { display: none; }
 }

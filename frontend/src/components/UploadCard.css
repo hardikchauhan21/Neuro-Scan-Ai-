@@ -76,6 +76,8 @@
 }
 
 .dropzone-formats {
+  flex-wrap: wrap;
+  justify-content: center;
   display: flex;
   gap: 8px;
   margin: 4px 0;

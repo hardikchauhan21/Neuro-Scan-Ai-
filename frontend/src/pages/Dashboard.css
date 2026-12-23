@@ -284,3 +284,5 @@
   color: var(--text-muted);
   margin-top: 2px;
 }
+
+.history-result.review { color: var(--warning); }

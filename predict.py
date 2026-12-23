@@ -1,43 +1,25 @@
+"""Analyse one scan from the command line:  python predict.py --image scan.png"""
 import argparse
-import torch
-from PIL import Image
-from torchvision import transforms
+from pathlib import Path
 
-from models.efficientnet import create_model
+from src.inference import Predictor, ScanError, read_scan
 
-device = torch.device("mps" if torch.backends.mps.is_available() else "cpu")
 
-model = create_model()
-model.load_state_dict(
-    torch.load(
-        "best_model.pth",
-        map_location=device,
-        weights_only=True
-    )
-)
-model.to(device)
-model.eval()
+def main():
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("--image", type=Path, required=True)
+    ap.add_argument("--heatmap", type=Path, help="save the Grad-CAM overlay here")
+    args = ap.parse_args()
+    try:
+        result = Predictor().analyse(read_scan(args.image.read_bytes(), args.image.name))
+    except (ScanError, OSError) as error:
+        raise SystemExit(f"Could not analyse the scan: {error}") from error
+    print(f"{result.prediction} ({result.confidence:.1%} confidence, {result.organ})")
+    if result.needs_review:
+        print("Low confidence: needs review.")
+    if args.heatmap:
+        result.heatmap.save(args.heatmap)
 
-transform = transforms.Compose([
-    transforms.Grayscale(),
-    transforms.Resize((224, 224)),
-    transforms.ToTensor(),
-    transforms.Normalize([0.5], [0.5])
-])
 
-parser = argparse.ArgumentParser()
-parser.add_argument("--image", required=True)
-args = parser.parse_args()
-
-image = Image.open(args.image)
-image = transform(image).unsqueeze(0).to(device)
-
-with torch.no_grad():
-    output = model(image)
-    probability = torch.softmax(output, dim=1)
-    confidence, prediction = torch.max(probability, 1)
-
-classes = ["Normal", "Tumor"]
-
-print("\nPrediction :", classes[prediction.item()])
-print("Confidence :", round(confidence.item() * 100, 2), "%")
+if __name__ == "__main__":
+    main()

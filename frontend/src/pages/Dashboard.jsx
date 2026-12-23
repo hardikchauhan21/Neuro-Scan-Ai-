@@ -1,10 +1,12 @@
 import { motion } from 'framer-motion'
 import {
-  Brain, TrendingUp, Clock, Layers, Activity,
+  Brain, Layers, Activity, ShieldQuestion,
   Upload, BarChart3, Flame, History, ChevronRight,
   CheckCircle, AlertTriangle, ArrowUpRight
 } from 'lucide-react'
 import { useNavigate } from 'react-router-dom'
+import { percent } from '../api'
+import { useModelInfo } from '../context/ModelInfoContext'
 import { usePrediction } from '../context/PredictionContext'
 import './Dashboard.css'
 
@@ -14,22 +16,23 @@ const fadeUp = (delay = 0) => ({
   transition: { duration: 0.5, delay }
 })
 
-const stats = [
-  { label: 'Model Accuracy', value: '98.88%', icon: TrendingUp, color: '#10B981', bg: 'rgba(16,185,129,0.12)', delta: '+0.3%' },
-  { label: 'Avg Inference',  value: '0.09s',  icon: Clock,      color: '#2563EB', bg: 'rgba(37,99,235,0.12)',  delta: 'Real-time' },
-  { label: 'Architecture',   value: 'EfficientNet-B0', icon: Layers, color: '#8B5CF6', bg: 'rgba(139,92,246,0.12)', delta: 'PyTorch' },
-  { label: 'Scan Types',     value: '2 Types', icon: Activity,   color: '#F59E0B', bg: 'rgba(245,158,11,0.12)',  delta: 'MRI · US' },
+const statCards = (test, reviewBelow) => [
+  { label: 'Brain MRI accuracy', value: percent(test?.brain.accuracy), icon: Brain, color: '#2563EB', bg: 'rgba(37,99,235,0.12)', note: `${test?.brain.n ?? '–'} test scans` },
+  { label: 'Breast ultrasound accuracy', value: percent(test?.breast.accuracy), icon: Activity, color: '#10B981', bg: 'rgba(16,185,129,0.12)', note: `${test?.breast.n ?? '–'} test scans` },
+  { label: 'Network', value: 'EfficientNet-B0', icon: Layers, color: '#8B5CF6', bg: 'rgba(139,92,246,0.12)', note: 'PyTorch' },
+  { label: 'Asks for review', value: `Below ${percent(reviewBelow, 0)}`, icon: ShieldQuestion, color: '#F59E0B', bg: 'rgba(245,158,11,0.12)', note: 'model confidence' },
 ]
 
 const quickActions = [
   { to: '/upload',    icon: Upload,   label: 'Upload Scan',    desc: 'Analyze a new medical scan', color: '#2563EB' },
-  { to: '/analytics', icon: BarChart3, label: 'View Analytics', desc: 'Training metrics & performance', color: '#8B5CF6' },
-  { to: '/gradcam',   icon: Flame,    label: 'GradCAM View',   desc: 'Explainable AI visualization', color: '#F59E0B' },
+  { to: '/analytics', icon: BarChart3, label: 'View Analytics', desc: 'How the model did on held-out scans', color: '#8B5CF6' },
+  { to: '/gradcam',   icon: Flame,    label: 'GradCAM View',   desc: 'See where the model looked', color: '#F59E0B' },
 ]
 
 export default function Dashboard() {
   const navigate = useNavigate()
   const { history } = usePrediction()
+  const { info, evaluation } = useModelInfo()
 
   return (
     <div className="page-container dashboard-page">
@@ -40,20 +43,17 @@ export default function Dashboard() {
             <Brain size={32} color="white" />
           </div>
           <div>
-            <h1 className="welcome-title">AI Medical Tumor Detection System</h1>
+            <h1 className="welcome-title">Check a scan for signs of a tumor</h1>
             <p className="welcome-sub">
-              Deep learning–powered diagnosis using EfficientNet-B0 for Brain MRI & Breast Ultrasound classification
+              A research demo for brain MRI and breast ultrasound. A doctor must confirm every result.
             </p>
           </div>
-        </div>
-        <div className="welcome-badge">
-          <div className="live-indicator">Live</div>
         </div>
       </motion.div>
 
       {/* Stats grid */}
       <div className="grid-4" style={{ marginBottom: 28 }}>
-        {stats.map((s, i) => (
+        {statCards(evaluation?.test, info?.review_below).map((s, i) => (
           <motion.div key={s.label} className="stat-card" {...fadeUp(0.1 + i * 0.07)}>
             <div className="stat-icon" style={{ background: s.bg }}>
               <s.icon size={22} color={s.color} />
@@ -61,7 +61,7 @@ export default function Dashboard() {
             <div>
               <div className="stat-value" style={{ color: s.color }}>{s.value}</div>
               <div className="stat-label">{s.label}</div>
-              <div className="stat-delta">{s.delta}</div>
+              <div className="stat-delta">{s.note}</div>
             </div>
           </motion.div>
         ))}
@@ -130,12 +130,12 @@ export default function Dashboard() {
                       {new Date(item.timestamp).toLocaleTimeString()}
                     </span>
                   </div>
-                  <div className={`history-result ${item.prediction === 'Tumor' ? 'tumor' : 'normal'}`}>
-                    {item.prediction === 'Tumor'
+                  <div className={`history-result ${item.needsReview ? 'review' : item.prediction === 'Tumor' ? 'tumor' : 'normal'}`}>
+                    {item.prediction === 'Tumor' || item.needsReview
                       ? <AlertTriangle size={14} />
                       : <CheckCircle size={14} />
                     }
-                    <span>{item.prediction}</span>
+                    <span>{item.needsReview ? 'Needs review' : item.prediction}</span>
                   </div>
                   <div className="history-conf">{(item.confidence * 100).toFixed(1)}%</div>
                   <button
@@ -154,10 +154,10 @@ export default function Dashboard() {
       {/* Feature info bar */}
       <motion.div className="feature-bar" {...fadeUp(0.6)}>
         {[
-          ['Brain MRI', 'Glioma classification', '#2563EB'],
-          ['Breast Ultrasound', 'Benign / Malignant', '#10B981'],
-          ['GradCAM', 'Explainable AI heatmaps', '#F59E0B'],
-          ['PDF Reports', 'Downloadable diagnosis', '#8B5CF6'],
+          ['Brain MRI', 'Normal or tumor', '#2563EB'],
+          ['Breast Ultrasound', 'Normal or tumor', '#10B981'],
+          ['GradCAM', 'Where the model looked', '#F59E0B'],
+          ['PDF Reports', 'Downloadable summary', '#8B5CF6'],
         ].map(([title, desc, color]) => (
           <div key={title} className="feature-item">
             <div className="feature-dot" style={{ background: color }} />

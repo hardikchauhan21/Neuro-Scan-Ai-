@@ -71,13 +71,13 @@ def main():
     for organ in ("brain", "breast"):
         for label, name in ((0, "normal"), (1, "tumor")):
             total = sum(1 for s in test if s[2] == organ and s[1] == label)
-            leaked = sum(1 for l in leaks if l["organ"] == organ and l["label"] == label)
+            leaked = sum(1 for x in leaks if x["organ"] == organ and x["label"] == label)
             if total:
                 summary[f"{organ}_{name}"] = {"test": total, "near_duplicates": leaked}
 
     report = {"max_distance_bits": MAX_DISTANCE, "test_total": len(test), "leaked": len(leaks),
               "leaked_share": round(len(leaks) / max(len(test), 1), 4),
-              "leaks_with_different_label": sum(not l["same_label"] for l in leaks),
+              "leaks_with_different_label": sum(not x["same_label"] for x in leaks),
               "by_group": summary, "pairs": leaks}
     with open(os.path.join(ROOT, "leakage_report.json"), "w") as f:
         json.dump(report, f, indent=2)

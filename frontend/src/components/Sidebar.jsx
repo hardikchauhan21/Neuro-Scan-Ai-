@@ -1,10 +1,12 @@
-import { NavLink, useLocation } from 'react-router-dom'
-import { motion, AnimatePresence } from 'framer-motion'
+import { NavLink } from 'react-router-dom'
+import { motion } from 'framer-motion'
 import {
   LayoutDashboard, Upload, BarChart3, Flame,
   Info, Brain, ChevronLeft, ChevronRight, Sun, Moon
 } from 'lucide-react'
 import { useState } from 'react'
+import { percent } from '../api'
+import { useModelInfo } from '../context/ModelInfoContext'
 import { useTheme } from '../context/ThemeContext'
 import './Sidebar.css'
 
@@ -19,7 +21,7 @@ const navItems = [
 export default function Sidebar() {
   const [collapsed, setCollapsed] = useState(false)
   const { theme, toggleTheme } = useTheme()
-  const location = useLocation()
+  const { status, evaluation } = useModelInfo()
 
   return (
     <motion.aside
@@ -40,7 +42,7 @@ export default function Sidebar() {
           {!collapsed && (
             <div className="brand-text">
               <span className="brand-name">NeuroScan AI</span>
-              <span className="brand-sub">Medical Diagnosis</span>
+              <span className="brand-sub">Scan screening demo</span>
             </div>
           )}
         </motion.div>
@@ -58,8 +60,8 @@ export default function Sidebar() {
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
         >
-          <div className="status-dot" />
-          <span>Model Online</span>
+          <div className="status-dot" style={status === 'online' ? undefined : { background: '#F59E0B' }} />
+          <span>{{ online: 'Model online', offline: 'Server offline', loading: 'Connecting…' }[status]}</span>
         </motion.div>
       )}
 
@@ -71,6 +73,7 @@ export default function Sidebar() {
             to={to}
             end={to === '/'}
             className={({ isActive }) => `nav-item ${isActive ? 'active' : ''}`}
+            aria-label={label}
             id={`nav-${label.toLowerCase().replace(/\s/g, '-')}`}
           >
             {({ isActive }) => (
@@ -116,8 +119,8 @@ export default function Sidebar() {
               <span className="model-info-value">EfficientNet-B0</span>
             </div>
             <div className="model-info-row">
-              <span className="model-info-label">Accuracy</span>
-              <span className="model-info-value accent">98.88%</span>
+              <span className="model-info-label">Test accuracy</span>
+              <span className="model-info-value accent">{percent(evaluation?.test?.all?.accuracy)}</span>
             </div>
             <div className="model-info-row">
               <span className="model-info-label">Input</span>

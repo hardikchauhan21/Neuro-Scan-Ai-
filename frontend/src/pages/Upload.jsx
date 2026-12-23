@@ -1,11 +1,12 @@
-import { useState } from 'react'
+import { lazy, Suspense, useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Upload as UploadIcon, CheckCircle, AlertTriangle, Flame } from 'lucide-react'
 import UploadCard from '../components/UploadCard'
 import PredictionCard from '../components/PredictionCard'
 import GradCAMCard from '../components/GradCAMCard'
-import ProbabilityChart from '../components/ProbabilityChart'
 import './Upload.css'
+
+const ProbabilityChart = lazy(() => import('../components/ProbabilityChart'))
 
 export default function Upload() {
   const [result, setResult] = useState(null)
@@ -20,7 +21,7 @@ export default function Upload() {
       >
         <div>
           <h1 className="page-title">Upload & Analyze Scan</h1>
-          <p className="page-subtitle">Upload a Brain MRI or Breast Ultrasound image for AI-powered diagnosis</p>
+          <p className="page-subtitle">Upload a Brain MRI or Breast Ultrasound image to see what the model says and where it looked</p>
         </div>
         <div className="upload-hint-badges">
           <span className="badge badge-primary">Brain MRI</span>
@@ -48,13 +49,13 @@ export default function Upload() {
 
           {/* Tips card */}
           <div className="card tips-card">
-            <h4 className="tips-title">📋 Upload Guidelines</h4>
+            <h4 className="tips-title">Upload guidelines</h4>
             <ul className="tips-list">
               <li>Supported: Brain MRI (axial/coronal) and Breast Ultrasound</li>
-              <li>Formats: PNG, JPG, JPEG</li>
+              <li>Formats: PNG, JPG, or a 3D NIfTI volume (.nii, .nii.gz)</li>
               <li>Recommended resolution: 224 × 224 or higher</li>
-              <li>The model processes images in grayscale internally</li>
-              <li>Results are shown immediately after analysis</li>
+              <li>Pictures that do not look like these scans are refused</li>
+              <li>Use public or anonymised scans only</li>
             </ul>
           </div>
         </motion.div>
@@ -74,7 +75,7 @@ export default function Upload() {
                   <UploadIcon size={48} color="var(--text-muted)" />
                 </div>
                 <h3>Awaiting Scan Upload</h3>
-                <p>Upload a medical scan on the left to see the AI prediction results here.</p>
+                <p>Upload a medical scan on the left to see the model output here.</p>
 
                 <div className="placeholder-steps">
                   {['Upload image', 'Click Analyze Image', 'View prediction & GradCAM'].map((step, i) => (
@@ -96,15 +97,17 @@ export default function Upload() {
                 {/* Prediction */}
                 <div className="section-header">
                   <h2 className="section-title">
-                    {result.prediction === 'Tumor' ? <AlertTriangle size={18} /> : <CheckCircle size={18} />}
-                    Prediction Result
+                    {result.prediction === 'Tumor' || result.needsReview ? <AlertTriangle size={18} /> : <CheckCircle size={18} />}
+                    Model output
                   </h2>
                 </div>
                 <PredictionCard result={result} />
 
                 {/* Probability chart */}
                 <div style={{ marginTop: 20 }}>
-                  <ProbabilityChart normalProb={result.normalProb} tumorProb={result.tumorProb} />
+                  <Suspense fallback={null}>
+                    <ProbabilityChart normalProb={result.normalProb} tumorProb={result.tumorProb} />
+                  </Suspense>
                 </div>
 
                 {/* GradCAM */}

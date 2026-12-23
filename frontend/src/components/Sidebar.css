@@ -287,12 +287,9 @@
   gap: 12px;
 }
 
+/* On phones the sidebar becomes a tab bar along the bottom. !important beats the animated width. */
 @media (max-width: 640px) {
-  .sidebar {
-    transform: translateX(-100%);
-    transition: transform 0.3s;
-  }
-  .sidebar.mobile-open {
-    transform: translateX(0);
-  }
+  .sidebar { inset: auto 0 0 0; width: 100% !important; height: 60px; }
+  .sidebar-header, .sidebar-status, .sidebar-footer, .nav-label, .nav-active-dot { display: none; }
+  .sidebar-nav { flex-direction: row; justify-content: space-around; padding: 6px; }
 }

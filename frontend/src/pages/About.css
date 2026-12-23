@@ -239,7 +239,7 @@
 
 .arch-step {
   background: var(--glass);
-  border: 1px solid;
+  border: 1px solid var(--border);
   border-radius: var(--radius-lg);
   padding: 16px;
   text-align: center;
@@ -337,3 +337,9 @@
   color: var(--text-secondary);
   line-height: 1.7;
 }
+
+.about-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+@media (max-width: 900px) { .about-pair { grid-template-columns: minmax(0, 1fr); } }
+.limits { display: grid; gap: 10px; padding-left: 20px; line-height: 1.6; color: var(--text-secondary); }
+
+@media (max-width: 640px) { .arch-step-wrap, .arch-step { flex: 1 1 100%; } .arch-arrow { display: none; } .about-hero { flex-direction: column; } .about-page > * { min-width: 0; } .hero-left { width: 100%; min-width: 0; } }

@@ -1,0 +1,11 @@
+*
+!api.py
+!best_model.pth
+!guard.npz
+!requirements.txt
+!models/*.py
+!src/*.py
+!reports/evaluation.json
+!frontend
+frontend/node_modules
+frontend/dist

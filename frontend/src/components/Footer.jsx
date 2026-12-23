@@ -8,7 +8,7 @@ export default function Footer() {
           <span className="footer-logo">🧠</span>
           <div>
             <div className="footer-title">NeuroScan AI</div>
-            <div className="footer-sub">Medical Tumor Detection System</div>
+            <div className="footer-sub">Research demo, not a medical device</div>
           </div>
         </div>
 
@@ -23,7 +23,7 @@ export default function Footer() {
         </div>
 
         <div className="footer-copy">
-          © 2025 NeuroScan AI · All rights reserved
+          A doctor must confirm every result
         </div>
       </div>
     </footer>

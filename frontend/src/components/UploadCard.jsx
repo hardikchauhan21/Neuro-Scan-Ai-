@@ -2,10 +2,9 @@ import { useCallback, useState } from 'react'
 import { useDropzone } from 'react-dropzone'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Upload, Image, X, Loader2, Zap, AlertCircle, Brain } from 'lucide-react'
+import { analyseScan } from '../api'
 import { usePrediction } from '../context/PredictionContext'
 import './UploadCard.css'
-
-const API_BASE = window.location.port !== '5001' ? 'http://localhost:5001' : ''
 
 export default function UploadCard({ onResult }) {
   const [preview, setPreview] = useState(null)
@@ -46,34 +45,7 @@ export default function UploadCard({ onResult }) {
     setError(null)
 
     try {
-      const formData = new FormData()
-      formData.append('image', file)
-
-      const res = await fetch(`${API_BASE}/predict`, {
-        method: 'POST',
-        body: formData,
-      })
-
-      if (!res.ok) {
-        let detail = `Prediction failed (error ${res.status}).`
-        try {
-          const body = await res.json()
-          if (body && body.detail) detail = body.detail
-        } catch { /* response was not JSON */ }
-        throw new Error(detail)
-      }
-
-      const data = await res.json()
-      const result = {
-        prediction: data.prediction,
-        confidence: data.confidence,
-        normalProb: data.normal_prob,
-        tumorProb: data.tumor_prob,
-        gradcamImage: data.gradcam_image,
-        inferenceTime: data.inference_time,
-        imagePreview: data.original_image || preview,
-        fileName: file.name,
-      }
+      const result = await analyseScan(file)
       addPrediction(result)
       if (onResult) onResult(result)
     } catch (err) {
@@ -119,7 +91,7 @@ export default function UploadCard({ onResult }) {
                 </motion.div>
               </div>
               <h3 className="dropzone-title">
-                {isDragActive ? 'Drop your scan here' : 'Upload Medical Scan'}
+                {isDragActive ? 'Drop your scan here' : 'Upload a scan'}
               </h3>
               <p className="dropzone-subtitle">
                 Drag & drop Brain MRI or Breast Ultrasound image

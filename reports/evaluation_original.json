@@ -1,0 +1,303 @@
+{
+  "test": {
+    "all": {
+      "n": 1157,
+      "accuracy": 0.9801,
+      "accuracy_95ci": [
+        0.9703,
+        0.9867
+      ],
+      "precision": 0.9909,
+      "recall": 0.9859,
+      "recall_95ci": [
+        0.9764,
+        0.9916
+      ],
+      "f1": 0.9884,
+      "specificity": 0.9461,
+      "specificity_95ci": [
+        0.9008,
+        0.9714
+      ],
+      "balanced_accuracy": 0.966,
+      "baseline_accuracy": 0.8557,
+      "confusion_matrix": {
+        "tn": 158,
+        "fp": 9,
+        "fn": 14,
+        "tp": 976
+      },
+      "roc_auc": 0.9981
+    },
+    "brain": {
+      "n": 1000,
+      "accuracy": 0.994,
+      "accuracy_95ci": [
+        0.987,
+        0.9972
+      ],
+      "precision": 1.0,
+      "recall": 0.993,
+      "recall_95ci": [
+        0.9849,
+        0.9968
+      ],
+      "f1": 0.9965,
+      "specificity": 1.0,
+      "specificity_95ci": [
+        0.9733,
+        1.0
+      ],
+      "balanced_accuracy": 0.9965,
+      "baseline_accuracy": 0.86,
+      "confusion_matrix": {
+        "tn": 140,
+        "fp": 0,
+        "fn": 6,
+        "tp": 854
+      },
+      "roc_auc": 0.9999
+    },
+    "breast": {
+      "n": 157,
+      "accuracy": 0.8917,
+      "accuracy_95ci": [
+        0.8334,
+        0.9313
+      ],
+      "precision": 0.9313,
+      "recall": 0.9385,
+      "recall_95ci": [
+        0.8833,
+        0.9685
+      ],
+      "f1": 0.9349,
+      "specificity": 0.6667,
+      "specificity_95ci": [
+        0.4782,
+        0.8136
+      ],
+      "balanced_accuracy": 0.8026,
+      "baseline_accuracy": 0.828,
+      "confusion_matrix": {
+        "tn": 18,
+        "fp": 9,
+        "fn": 8,
+        "tp": 122
+      },
+      "roc_auc": 0.9476
+    }
+  },
+  "clean_test": {
+    "all": {
+      "n": 393,
+      "accuracy": 0.9644,
+      "accuracy_95ci": [
+        0.9411,
+        0.9787
+      ],
+      "precision": 0.9717,
+      "recall": 0.9841,
+      "recall_95ci": [
+        0.9633,
+        0.9932
+      ],
+      "f1": 0.9778,
+      "specificity": 0.8861,
+      "specificity_95ci": [
+        0.7975,
+        0.9389
+      ],
+      "balanced_accuracy": 0.9351,
+      "baseline_accuracy": 0.799,
+      "confusion_matrix": {
+        "tn": 70,
+        "fp": 9,
+        "fn": 5,
+        "tp": 309
+      },
+      "roc_auc": 0.996
+    },
+    "brain": {
+      "n": 273,
+      "accuracy": 0.9963,
+      "accuracy_95ci": [
+        0.9795,
+        0.9994
+      ],
+      "precision": 1.0,
+      "recall": 0.9955,
+      "recall_95ci": [
+        0.9747,
+        0.9992
+      ],
+      "f1": 0.9977,
+      "specificity": 1.0,
+      "specificity_95ci": [
+        0.9324,
+        1.0
+      ],
+      "balanced_accuracy": 0.9977,
+      "baseline_accuracy": 0.8059,
+      "confusion_matrix": {
+        "tn": 53,
+        "fp": 0,
+        "fn": 1,
+        "tp": 219
+      },
+      "roc_auc": 1.0
+    },
+    "breast": {
+      "n": 120,
+      "accuracy": 0.8917,
+      "accuracy_95ci": [
+        0.8234,
+        0.9356
+      ],
+      "precision": 0.9091,
+      "recall": 0.9574,
+      "recall_95ci": [
+        0.8956,
+        0.9833
+      ],
+      "f1": 0.9326,
+      "specificity": 0.6538,
+      "specificity_95ci": [
+        0.4622,
+        0.8059
+      ],
+      "balanced_accuracy": 0.8056,
+      "baseline_accuracy": 0.7833,
+      "confusion_matrix": {
+        "tn": 17,
+        "fp": 9,
+        "fn": 4,
+        "tp": 90
+      },
+      "roc_auc": 0.9652
+    }
+  },
+  "near_duplicate_share": 0.6603,
+  "review_rule": {
+    "review_below": 0.9,
+    "all": {
+      "answered": 0.9585,
+      "accuracy_when_answered": 0.9964,
+      "tumors_called_normal_when_answered": 3
+    },
+    "brain": {
+      "answered": 0.988,
+      "accuracy_when_answered": 0.999,
+      "tumors_called_normal_when_answered": 1
+    },
+    "breast": {
+      "answered": 0.7707,
+      "accuracy_when_answered": 0.9752,
+      "tumors_called_normal_when_answered": 2
+    }
+  },
+  "guard": {
+    "test_scans_accepted": 0.9914,
+    "organ_accuracy": 0.9991,
+    "drawn_pictures": {
+      "n": 100,
+      "rejected": 0.94
+    },
+    "photos": {
+      "n": 500,
+      "rejected": 1.0,
+      "called_normal_without_guard": 0.948,
+      "mean_confidence_without_guard": 0.933
+    }
+  },
+  "training": {
+    "best_epoch": 3,
+    "sizes": {
+      "train": 4779,
+      "val": 844,
+      "test": 1157
+    },
+    "history": {
+      "train_loss": [
+        0.1791113711527967,
+        0.08565217079752582,
+        0.053187791642981,
+        0.04293621597720182,
+        0.026465944415195623,
+        0.029132305692392592,
+        0.02441528340133944
+      ],
+      "train_acc": [
+        0.929483155471856,
+        0.9629629629629629,
+        0.9761456371625863,
+        0.9811676082862524,
+        0.9893283113622097,
+        0.9891190625653903,
+        0.9899560577526679
+      ],
+      "val_acc": [
+        0.9787,
+        0.981,
+        0.9905,
+        0.9905,
+        0.9905,
+        0.968,
+        0.9893
+      ],
+      "val_f1": [
+        0.9864,
+        0.988,
+        0.994,
+        0.994,
+        0.994,
+        0.9794,
+        0.9933
+      ]
+    }
+  },
+  "gradcam": {
+    "brain": {
+      "n": 854,
+      "hottest_pixel_in_tumor": 0.2295,
+      "hottest_pixel_95ci": [
+        0.2026,
+        0.2589
+      ],
+      "image_centre_in_tumor": 0.1241,
+      "random_pixel_in_tumor": 0.0189,
+      "heat_inside_tumor": 0.1
+    },
+    "breast": {
+      "n": 122,
+      "hottest_pixel_in_tumor": 0.8197,
+      "hottest_pixel_95ci": [
+        0.742,
+        0.8778
+      ],
+      "image_centre_in_tumor": 0.2705,
+      "random_pixel_in_tumor": 0.0914,
+      "heat_inside_tumor": 0.3745
+    }
+  },
+  "erasure": {
+    "brain": {
+      "n": 854,
+      "still_tumor_after_erasing_tumor": 0.9391,
+      "still_tumor_after_erasing_tumor_95ci": [
+        0.921,
+        0.9533
+      ],
+      "still_tumor_after_erasing_elsewhere": 0.9977
+    },
+    "breast": {
+      "n": 111,
+      "still_tumor_after_erasing_tumor": 0.9369,
+      "still_tumor_after_erasing_tumor_95ci": [
+        0.8755,
+        0.9691
+      ],
+      "still_tumor_after_erasing_elsewhere": 0.9369
+    }
+  }
+}

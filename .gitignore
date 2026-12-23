@@ -1,10 +1,11 @@
 __pycache__/
 *.pyc
 .pytest_cache/
-Datasets/
-merged_dataset/
+Datasets
+merged_dataset
 frontend/node_modules/
 *.nii
 *.nii.gz
 uvicorn.log
 .DS_Store
+counterfactual_model.pth

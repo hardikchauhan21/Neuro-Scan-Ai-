@@ -76,7 +76,7 @@
 /* Bottom grid */
 .bottom-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: 3fr 2fr;
   gap: 20px;
 }
 
@@ -168,3 +168,12 @@
   color: var(--text-muted);
   font-weight: 500;
 }
+
+.kpi-row.kpi-row-4 { grid-template-columns: repeat(4, 1fr); }
+@media (max-width: 900px) { .kpi-row.kpi-row-4 { grid-template-columns: repeat(2, 1fr); } }
+
+.findings { display: grid; gap: 12px; padding-left: 20px; line-height: 1.6; color: var(--text-secondary); }
+.findings strong { color: var(--text-primary); }
+
+.confusion-cell.right { border-color: rgba(16, 185, 129, 0.35); background: rgba(16, 185, 129, 0.08); }
+.confusion-cell.wrong { border-color: rgba(239, 68, 68, 0.35); background: rgba(239, 68, 68, 0.08); }

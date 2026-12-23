@@ -24,3 +24,10 @@ def create_model(pretrained=False):
 
     model.classifier[1] = nn.Linear(model.classifier[1].in_features, 2)
     return model
+
+
+def load_model(path, device="cpu"):
+    """Build the network and load trained weights, ready for inference."""
+    model = create_model(pretrained=False)
+    model.load_state_dict(torch.load(path, map_location=device, weights_only=True))
+    return model.to(device).eval()

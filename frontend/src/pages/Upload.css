@@ -23,7 +23,7 @@
 }
 
 @media (max-width: 1000px) {
-  .upload-layout { grid-template-columns: 1fr; }
+  .upload-layout { grid-template-columns: minmax(0, 1fr); }
 }
 
 .upload-panel { display: flex; flex-direction: column; gap: 16px; }

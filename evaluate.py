@@ -1,60 +1,122 @@
-"""Evaluate best_model.pth on the test set, overall and per organ.
+"""Evaluate the saved model and write reports/evaluation.json, which the web app displays.
 
-  python evaluate.py           all test scans
-  python evaluate.py --clean   only test scans with no near-duplicate in train
-                               (run scripts/check_leakage.py first)
+  python evaluate.py                       needs merged_dataset/ (scripts/merge_datasets.py)
+  python evaluate.py --photos some_folder  also test the guard on images that are not scans
+
+Reports the test set, each organ separately, the "needs review" rule, the guard, and the comparison
+with the first model. The served model was trained without any near-copy of a test scan, so the whole
+test set is new to it. The first model's own report is reports/evaluation_original.json.
 """
 import argparse
 import json
-import os
+from pathlib import Path
 
+import numpy as np
 import torch
-from torch.utils.data import DataLoader
+from PIL import Image
 
-from src.dataset import TumorDataset, list_samples
-from models.efficientnet import create_model
-from metrics import compute_metrics, predict_all
+from metrics import compute_metrics
+from models.efficientnet import load_model
+from src.dataset import EVAL_TRANSFORM, list_samples
+from src.features import extract, forward_features
+from src.guard import ORGANS, ScanGuard
+from src.settings import REVIEW_BELOW
 
-ap = argparse.ArgumentParser()
-ap.add_argument("--clean", action="store_true")
-args = ap.parse_args()
+COMPARISON = Path("reports/counterfactual.json")
+OUT = Path("reports/evaluation.json")
 
-device = torch.device(
-    "cuda" if torch.cuda.is_available()
-    else "mps" if torch.backends.mps.is_available()
-    else "cpu"
-)
-model = create_model().to(device)
-model.load_state_dict(torch.load("best_model.pth", map_location=device, weights_only=True))
 
-samples = list_samples("merged_dataset/test")
-if args.clean:
-    path = "merged_dataset/clean_test.txt"
-    if not os.path.exists(path):
-        raise SystemExit("Run python scripts/check_leakage.py first.")
-    keep = set(open(path).read().splitlines())
-    samples = [s for s in samples if s[0] in keep]
+def softmax(logits):
+    z = np.exp(logits - logits.max(axis=1, keepdims=True))
+    return z / z.sum(axis=1, keepdims=True)
 
-results = {}
-for name, subset in [
-    ("all", samples),
-    ("brain", [s for s in samples if s[2] == "brain"]),
-    ("breast", [s for s in samples if s[2] == "breast"]),
-]:
-    if not subset:
-        continue
-    loader = DataLoader(TumorDataset(samples=subset), batch_size=32, shuffle=False)
-    y_true, y_pred = predict_all(model, loader, device)
-    results[name] = {"n": len(subset), **compute_metrics(y_true, y_pred)}
 
-label = "CLEAN test set (near-duplicates of training scans removed)" if args.clean else "Full test set"
-print(label)
-print(f"{'':<8}{'n':>6}{'acc':>8}{'recall':>8}{'specif':>8}{'bal_acc':>9}{'F1':>7}{'baseline':>10}")
-for name, m in results.items():
-    print(f"{name:<8}{m['n']:>6}{m['accuracy']:>8.3f}{m['recall']:>8.3f}{m['specificity']:>8.3f}"
-          f"{m['balanced_accuracy']:>9.3f}{m['f1']:>7.3f}{m['baseline_accuracy']:>10.3f}")
+def by_organ(labels, probs, organs):
+    out = {}
+    for name in ("all", *ORGANS):
+        m = np.ones(len(labels), bool) if name == "all" else organs == name
+        if m.any():
+            y, p = labels[m].tolist(), probs[m, 1]
+            out[name] = {"n": int(m.sum()), **compute_metrics(y, probs[m].argmax(1).tolist(), p)}
+    return out
 
-out = "metrics_clean.json" if args.clean else "metrics_test.json"
-with open(out, "w") as f:
-    json.dump(results, f, indent=2)
-print(f"Saved {out}")
+
+def review_rule(labels, probs, organs):
+    """What happens if scans below the confidence limit go to a person instead."""
+    confident = probs.max(axis=1) >= REVIEW_BELOW
+    correct = probs.argmax(axis=1) == labels
+    out = {"review_below": REVIEW_BELOW}
+    for name in ("all", *ORGANS):
+        m = np.ones(len(labels), bool) if name == "all" else organs == name
+        missed = confident & ~correct & (labels == 1) & m
+        out[name] = {
+            "answered": round(float(confident[m].mean()), 4),
+            "accuracy_when_answered": round(float(correct[m & confident].mean()), 4),
+            "tumors_called_normal_when_answered": int(missed.sum()),
+        }
+    return out
+
+
+def drawn_pictures(seed=0):
+    """Noise, blank, gradient and simple-shape pictures: easy to make, easy to be fooled by."""
+    rng = np.random.default_rng(seed)
+    ramp = np.linspace(0, 255, 224)[None].repeat(224, 0)
+    rows, cols = np.mgrid[:224, :224]
+    for i in range(25):
+        yield rng.integers(0, 255, (224, 224))
+        yield np.full((224, 224), i * 10)
+        yield np.rot90(ramp * (i + 1) / 25, i % 4)
+        radius = rng.integers(30, 100)
+        yield 200 * ((rows - 112) ** 2 + (cols - 112) ** 2 < radius**2)
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("--photos", type=Path, help="folder of JPG/PNG images that are not scans")
+    args = ap.parse_args()
+
+    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    model = load_model("best_model.pth", device)
+    guard = ScanGuard.load("guard.npz")
+
+    samples = list_samples("merged_dataset/test")
+    features, logits, labels = extract(model, samples, device)
+    probs, organs = softmax(logits), np.array([s[2] for s in samples])
+    report = {"test": by_organ(labels, probs, organs)}
+    report["review_rule"] = review_rule(labels, probs, organs)
+    report["guard"] = {
+        "test_scans_accepted": round(float(guard.is_scan(features).mean()), 4),
+        "organ_accuracy": round(float((np.array(guard.organ(features)) == organs).mean()), 4),
+    }
+    drawn = torch.stack([EVAL_TRANSFORM(Image.fromarray(np.uint8(a))) for a in drawn_pictures()])
+    with torch.inference_mode():
+        f = forward_features(model, drawn.to(device))[0].cpu().numpy()
+    report["guard"]["drawn_pictures"] = {
+        "n": len(f), "rejected": round(float(1 - guard.is_scan(f).mean()), 4)}
+    if args.photos:
+        paths = sorted(p for p in args.photos.rglob("*") if p.suffix.lower() in {".jpg", ".png"})
+        f, z, _ = extract(model, [(str(p), 0, "photo") for p in paths], device)
+        p = softmax(z)
+        report["guard"]["photos"] = {
+            "n": len(paths),
+            "rejected": round(float(1 - guard.is_scan(f).mean()), 4),
+            "called_normal_without_guard": round(float((p.argmax(1) == 0).mean()), 4),
+            "mean_confidence_without_guard": round(float(p.max(1).mean()), 4),
+        }
+
+    if COMPARISON.exists():
+        report["comparison"] = json.loads(COMPARISON.read_text())
+    OUT.parent.mkdir(exist_ok=True)
+    if OUT.exists():  # keep the sections written by scripts/evaluate_gradcam.py and _erasure.py
+        old = json.loads(OUT.read_text())
+        report |= {k: old[k] for k in ("gradcam", "erasure") if k in old}
+    OUT.write_text(json.dumps(report, indent=2) + "\n")
+
+    for name, m in report["test"].items():
+        print(f"{name:<8}n={m['n']:<6}accuracy {m['accuracy']:.3f}  "
+              f"recall {m['recall']:.3f}  specificity {m['specificity']:.3f}")
+    print(f"Saved {OUT}")
+
+
+if __name__ == "__main__":
+    main()

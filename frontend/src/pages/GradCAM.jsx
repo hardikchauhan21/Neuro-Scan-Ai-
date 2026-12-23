@@ -1,7 +1,8 @@
 import { motion } from 'framer-motion'
-import { useState } from 'react'
 import { Upload, Flame, Info, Cpu, Eye, Layers } from 'lucide-react'
 import { useNavigate } from 'react-router-dom'
+import { percent } from '../api'
+import { useModelInfo } from '../context/ModelInfoContext'
 import { usePrediction } from '../context/PredictionContext'
 import GradCAMCard from '../components/GradCAMCard'
 import './GradCAM.css'
@@ -14,20 +15,21 @@ const fadeUp = (delay = 0) => ({
 
 const steps = [
   { icon: Cpu,    title: 'Forward Pass',    desc: 'Image is forward-propagated through EfficientNet-B0 to generate class predictions.' },
-  { icon: Layers, title: 'Gradient Flow',   desc: 'Gradients of the target class score w.r.t. the last conv feature map are computed.' },
-  { icon: Eye,    title: 'Heatmap Fusion',  desc: 'Feature maps weighted by gradients are ReLU-activated and upsampled to image size.' },
-  { icon: Flame,  title: 'Visualization',   desc: 'The heatmap is overlaid on the original image with a jet colormap (blue→red).' },
+  { icon: Layers, title: 'Gradient Flow',   desc: 'Each of the last 1,280 feature maps gets a weight: how much it raises the class score.' },
+  { icon: Eye,    title: 'Heatmap Fusion',  desc: 'The weighted feature maps are summed, ReLU-activated and upsampled to image size.' },
+  { icon: Flame,  title: 'Visualization',   desc: 'The heatmap is overlaid on the original image from blue (low) to red (high).' },
 ]
 
 export default function GradCAM() {
   const navigate = useNavigate()
   const { currentPrediction } = usePrediction()
+  const { evaluation } = useModelInfo()
 
   return (
     <div className="page-container gradcam-page">
       <motion.div {...fadeUp(0)}>
         <h1 className="page-title">GradCAM Visualization</h1>
-        <p className="page-subtitle">Gradient-weighted Class Activation Mapping — understand what the AI sees</p>
+        <p className="page-subtitle">Gradient-weighted Class Activation Mapping — which parts of the scan raised the score</p>
       </motion.div>
 
       {/* Info banner */}
@@ -40,8 +42,11 @@ export default function GradCAM() {
           <p className="info-text">
             Gradient-weighted Class Activation Mapping (Grad-CAM) uses the gradients of the
             classification score with respect to the final convolutional feature map to highlight
-            the regions most important for the prediction. <strong style={{color:'var(--cyan-light)'}}>Red/warm areas</strong> indicate
-            high model attention.
+            the regions most important for the prediction. <strong style={{color:'var(--cyan-light)'}}>Red/warm areas</strong> raised
+            the score most. Checked against doctor-drawn outlines, the hottest point falls inside the tumor for{' '}
+            {percent(evaluation?.gradcam?.brain.hottest_pixel_in_tumor, 0)} of brain scans and{' '}
+            {percent(evaluation?.gradcam?.breast.hottest_pixel_in_tumor, 0)} of breast scans, so do not read it
+            as a tumor outline.
           </p>
         </div>
       </motion.div>
@@ -113,11 +118,11 @@ export default function GradCAM() {
         </div>
         <div className="color-scale-samples">
           {[
-            { color: '#2563EB', label: 'Not Important' },
+            { color: '#2563EB', label: 'Very low' },
             { color: '#06B6D4', label: 'Low' },
             { color: '#10B981', label: 'Medium' },
             { color: '#F59E0B', label: 'High' },
-            { color: '#EF4444', label: 'Critical Region' },
+            { color: '#EF4444', label: 'Highest' },
           ].map(({ color, label }) => (
             <div key={label} className="color-sample">
               <div className="color-dot" style={{ background: color, boxShadow: `0 0 10px ${color}` }} />

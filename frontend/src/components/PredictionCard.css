@@ -135,3 +135,9 @@
   color: var(--text-primary);
   font-family: 'Outfit', sans-serif;
 }
+
+/* Low-confidence answers get their own colour, so they never read as a clear result. */
+.prediction-card.review { border-color: rgba(245, 158, 11, 0.4); }
+.prediction-card.review::before { background: var(--warning); }
+.diagnosis-icon.review { background: rgba(245, 158, 11, 0.12); color: var(--warning); }
+.diagnosis-label.review { color: var(--warning); }

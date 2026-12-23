@@ -1,13 +1,12 @@
-import { Bell, Search, User } from 'lucide-react'
 import { useLocation } from 'react-router-dom'
 import './Navbar.css'
 
 const titles = {
-  '/':          { title: 'Dashboard', subtitle: 'AI Medical Tumor Detection System' },
+  '/':          { title: 'Dashboard', subtitle: 'Tumor screening demo for brain MRI and breast ultrasound' },
   '/upload':    { title: 'Upload Scan', subtitle: 'Analyze Brain MRI & Breast Ultrasound' },
-  '/analytics': { title: 'Analytics', subtitle: 'Model performance & training metrics' },
-  '/gradcam':   { title: 'GradCAM Visualization', subtitle: 'Explainable AI heatmaps' },
-  '/about':     { title: 'About', subtitle: 'Project information & documentation' },
+  '/analytics': { title: 'Analytics', subtitle: 'How the model did on held-out scans' },
+  '/gradcam':   { title: 'GradCAM Visualization', subtitle: 'Where the model looked' },
+  '/about':     { title: 'About', subtitle: 'What this project is and is not' },
 }
 
 export default function Navbar() {
@@ -24,24 +23,8 @@ export default function Navbar() {
       </div>
 
       <div className="navbar-right">
-        <div className="search-box" id="global-search">
-          <Search size={15} />
-          <input type="text" placeholder="Search..." />
-        </div>
-
         <div className="nav-badge badge-primary badge">
           EfficientNet-B0
-        </div>
-
-        <div className="tooltip-wrapper">
-          <button className="btn btn-ghost btn-icon" id="notifications-btn">
-            <Bell size={18} />
-          </button>
-          <span className="tooltip">Notifications</span>
-        </div>
-
-        <div className="nav-user-avatar" id="user-profile" style={{ background: 'var(--bg-card)', border: '1px solid var(--border)' }}>
-          <User size={16} style={{ color: 'var(--text-primary)' }} />
         </div>
       </div>
     </header>

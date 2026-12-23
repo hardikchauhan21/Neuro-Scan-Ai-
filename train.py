@@ -5,13 +5,15 @@
 - Starts from ImageNet weights (transfer learning), adapted to grayscale input.
 - Class-weighted loss, so the smaller class is not ignored.
 - Learning rate is cut when validation F1 stalls; training stops early when it stops improving.
-- The checkpoint with the best validation F1 (Tumor class) is saved as best_model.pth.
+- The checkpoint with the best validation F1 (Tumor class) is saved as models/original_model.pth.
+- scripts/train_counterfactual.py then trains best_model.pth, the model that the app serves.
 - The test set is touched once, at the end, to report final metrics.
 """
 import json
 import random
 
 import matplotlib
+
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
@@ -20,9 +22,9 @@ import torch.nn as nn
 import torch.optim as optim
 from torch.utils.data import DataLoader
 
-from src.dataset import TumorDataset, list_samples
-from models.efficientnet import create_model
 from metrics import compute_metrics, predict_all
+from models.efficientnet import create_model
+from src.dataset import TumorDataset, list_samples
 
 SEED = 42
 EPOCHS = 20
@@ -116,7 +118,7 @@ def main():
         flag = ""
         if val["f1"] > best_f1:
             best_f1, best_epoch = val["f1"], epoch
-            torch.save(model.state_dict(), "best_model.pth")
+            torch.save(model.state_dict(), "models/original_model.pth")
             flag = "  <- best, saved"
             epochs_without_gain = 0
         else:
@@ -131,7 +133,7 @@ def main():
             break
 
     # Final, one-time evaluation of the best checkpoint on the untouched test set.
-    model.load_state_dict(torch.load("best_model.pth", map_location=device, weights_only=True))
+    model.load_state_dict(torch.load("models/original_model.pth", map_location=device, weights_only=True))
     y_true, y_pred = predict_all(model, test_loader, device)
     test = compute_metrics(y_true, y_pred)
     test["best_epoch"] = best_epoch
@@ -143,19 +145,16 @@ def main():
         json.dump({"test": test, "history": history}, f, indent=2)
 
     epochs = range(1, len(history["train_loss"]) + 1)
-    plt.figure(figsize=(6, 4))
-    plt.plot(epochs, history["train_loss"], marker="o")
-    plt.title("Training loss"); plt.xlabel("Epoch"); plt.ylabel("Loss"); plt.grid(True)
-    plt.savefig("training_loss.png"); plt.close()
-
-    plt.figure(figsize=(6, 4))
-    plt.plot(epochs, history["train_acc"], marker="o", label="Train")
-    plt.plot(epochs, history["val_acc"], marker="s", label="Validation")
-    plt.axvline(best_epoch, linestyle="--", color="gray", label="Best epoch")
-    plt.title("Train vs validation accuracy"); plt.xlabel("Epoch"); plt.ylabel("Accuracy")
-    plt.legend(); plt.grid(True)
-    plt.savefig("accuracy.png"); plt.close()
-    print("Saved best_model.pth, metrics.json, training_loss.png, accuracy.png")
+    fig, (left, right) = plt.subplots(1, 2, figsize=(11, 4))
+    left.plot(epochs, history["train_loss"], marker="o")
+    left.set(title="Training loss", xlabel="Epoch", ylabel="Loss")
+    right.plot(epochs, history["train_acc"], marker="o", label="Train")
+    right.plot(epochs, history["val_acc"], marker="s", label="Validation")
+    right.axvline(best_epoch, linestyle="--", color="gray", label="Best epoch")
+    right.set(title="Train vs validation accuracy", xlabel="Epoch", ylabel="Accuracy")
+    right.legend()
+    fig.savefig("reports/training.png", dpi=150, bbox_inches="tight")
+    print("Saved models/original_model.pth, metrics.json, reports/training.png")
 
 
 if __name__ == "__main__":

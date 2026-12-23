@@ -10,13 +10,13 @@ export default function GradCAMCard({ originalImage, gradcamImage }) {
   const downloadGradcam = () => {
     if (!gradcamImage) return
     const link = document.createElement('a')
-    link.href = `data:image/png;base64,${gradcamImage}`
-    link.download = `gradcam_${Date.now()}.png`
+    link.href = `data:image/jpeg;base64,${gradcamImage}`
+    link.download = `gradcam_${Date.now()}.jpg`
     link.click()
   }
 
   const gradcamSrc = gradcamImage
-    ? `data:image/png;base64,${gradcamImage}`
+    ? `data:image/jpeg;base64,${gradcamImage}`
     : null
 
   return (
@@ -30,7 +30,7 @@ export default function GradCAMCard({ originalImage, gradcamImage }) {
           transition={{ duration: 0.5 }}
         >
           <div className="gradcam-panel-header">
-            <span className="badge badge-cyan">Original MRI</span>
+            <span className="badge badge-cyan">Scored image</span>
             <button
               className="zoom-btn"
               onClick={() => setZoomed('original')}
@@ -92,8 +92,6 @@ export default function GradCAMCard({ originalImage, gradcamImage }) {
             ) : (
               <div className="gradcam-placeholder">
                 <div className="heatmap-demo">
-                  {/* Demo gradient to show where heatmap would appear */}
-                  <div className="heatmap-overlay" />
                   {isNiftiPlaceholder ? (
                     <div className="nifti-preview-placeholder" style={{ height: '100%', opacity: 0.4 }}>
                       <Brain size={54} style={{ color: 'var(--primary)' }} />
@@ -109,13 +107,13 @@ export default function GradCAMCard({ originalImage, gradcamImage }) {
                 </div>
                 <div className="placeholder-badge">
                   <Flame size={16} />
-                  <span>Connect backend for real GradCAM</span>
+                  <span>No heatmap available</span>
                 </div>
               </div>
             )}
           </div>
           <div className="gradcam-panel-footer">
-            <span className="panel-note">Attention regions (red = high activation)</span>
+            <span className="panel-note">Red raised the score most. It is not a tumor outline.</span>
             {gradcamSrc && (
               <button className="btn btn-ghost btn-sm" onClick={downloadGradcam} id="download-gradcam-btn">
                 <Download size={12} />
