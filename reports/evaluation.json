@@ -2,122 +2,122 @@
   "test": {
     "all": {
       "n": 1157,
-      "accuracy": 0.9551,
+      "accuracy": 0.9576,
       "accuracy_95ci": [
-        0.9415,
-        0.9656
+        0.9445,
+        0.9678
       ],
-      "precision": 0.9989,
-      "recall": 0.9485,
+      "precision": 0.9947,
+      "recall": 0.9556,
       "recall_95ci": [
-        0.9329,
-        0.9606
+        0.9409,
+        0.9667
       ],
-      "f1": 0.9731,
-      "specificity": 0.994,
+      "f1": 0.9748,
+      "specificity": 0.9701,
       "specificity_95ci": [
-        0.9669,
-        0.9989
+        0.9318,
+        0.9871
       ],
-      "balanced_accuracy": 0.9712,
+      "balanced_accuracy": 0.9628,
       "baseline_accuracy": 0.8557,
       "confusion_matrix": {
-        "tn": 166,
-        "fp": 1,
-        "fn": 51,
-        "tp": 939
+        "tn": 162,
+        "fp": 5,
+        "fn": 44,
+        "tp": 946
       },
-      "roc_auc": 0.9959
+      "roc_auc": 0.9929
     },
     "brain": {
       "n": 1000,
-      "accuracy": 0.964,
+      "accuracy": 0.963,
       "accuracy_95ci": [
-        0.9506,
-        0.9739
+        0.9494,
+        0.973
       ],
       "precision": 1.0,
-      "recall": 0.9581,
+      "recall": 0.957,
       "recall_95ci": [
-        0.9426,
-        0.9696
+        0.9413,
+        0.9686
       ],
-      "f1": 0.9786,
+      "f1": 0.978,
       "specificity": 1.0,
       "specificity_95ci": [
         0.9733,
         1.0
       ],
-      "balanced_accuracy": 0.9791,
+      "balanced_accuracy": 0.9785,
       "baseline_accuracy": 0.86,
       "confusion_matrix": {
         "tn": 140,
         "fp": 0,
-        "fn": 36,
-        "tp": 824
+        "fn": 37,
+        "tp": 823
       },
-      "roc_auc": 0.9988
+      "roc_auc": 0.998
     },
     "breast": {
       "n": 157,
-      "accuracy": 0.8981,
+      "accuracy": 0.9236,
       "accuracy_95ci": [
-        0.8409,
-        0.9363
+        0.8712,
+        0.9557
       ],
-      "precision": 0.9914,
-      "recall": 0.8846,
+      "precision": 0.9609,
+      "recall": 0.9462,
       "recall_95ci": [
-        0.8183,
-        0.9288
+        0.893,
+        0.9737
       ],
-      "f1": 0.935,
-      "specificity": 0.963,
+      "f1": 0.9535,
+      "specificity": 0.8148,
       "specificity_95ci": [
-        0.8172,
-        0.9934
+        0.633,
+        0.9182
       ],
-      "balanced_accuracy": 0.9238,
+      "balanced_accuracy": 0.8805,
       "baseline_accuracy": 0.828,
       "confusion_matrix": {
-        "tn": 26,
-        "fp": 1,
-        "fn": 15,
-        "tp": 115
+        "tn": 22,
+        "fp": 5,
+        "fn": 7,
+        "tp": 123
       },
-      "roc_auc": 0.9627
+      "roc_auc": 0.9587
     }
   },
   "review_rule": {
     "review_below": 0.9,
     "all": {
-      "answered": 0.8868,
-      "accuracy_when_answered": 0.9883,
-      "tumors_called_normal_when_answered": 12
+      "answered": 0.828,
+      "accuracy_when_answered": 0.9854,
+      "tumors_called_normal_when_answered": 13
     },
     "brain": {
-      "answered": 0.913,
-      "accuracy_when_answered": 0.988,
-      "tumors_called_normal_when_answered": 11
+      "answered": 0.864,
+      "accuracy_when_answered": 0.9861,
+      "tumors_called_normal_when_answered": 12
     },
     "breast": {
-      "answered": 0.7197,
-      "accuracy_when_answered": 0.9912,
+      "answered": 0.5987,
+      "accuracy_when_answered": 0.9787,
       "tumors_called_normal_when_answered": 1
     }
   },
   "guard": {
-    "test_scans_accepted": 0.9853,
-    "organ_accuracy": 0.9602,
+    "test_scans_accepted": 0.9862,
+    "organ_accuracy": 0.9801,
     "drawn_pictures": {
       "n": 100,
-      "rejected": 0.94
+      "rejected": 0.79
     },
     "photos": {
       "n": 500,
-      "rejected": 0.994,
-      "called_normal_without_guard": 0.948,
-      "mean_confidence_without_guard": 0.9198
+      "rejected": 0.974,
+      "called_normal_without_guard": 0.388,
+      "mean_confidence_without_guard": 0.7555
     }
   },
   "comparison": {
@@ -472,68 +472,1004 @@
           "hottest_pixel_in_tumor": 0.8522
         }
       }
+    },
+    "multisite": {
+      "test": {
+        "brain": {
+          "accuracy": 0.963,
+          "accuracy_95ci": [
+            0.9494,
+            0.973
+          ],
+          "precision": 1.0,
+          "recall": 0.957,
+          "recall_95ci": [
+            0.9413,
+            0.9686
+          ],
+          "f1": 0.978,
+          "specificity": 1.0,
+          "specificity_95ci": [
+            0.9733,
+            1.0
+          ],
+          "balanced_accuracy": 0.9785,
+          "baseline_accuracy": 0.86,
+          "confusion_matrix": {
+            "tn": 140,
+            "fp": 0,
+            "fn": 37,
+            "tp": 823
+          }
+        },
+        "breast": {
+          "accuracy": 0.9236,
+          "accuracy_95ci": [
+            0.8712,
+            0.9557
+          ],
+          "precision": 0.9609,
+          "recall": 0.9462,
+          "recall_95ci": [
+            0.893,
+            0.9737
+          ],
+          "f1": 0.9535,
+          "specificity": 0.8148,
+          "specificity_95ci": [
+            0.633,
+            0.9182
+          ],
+          "balanced_accuracy": 0.8805,
+          "baseline_accuracy": 0.828,
+          "confusion_matrix": {
+            "tn": 22,
+            "fp": 5,
+            "fn": 7,
+            "tp": 123
+          }
+        }
+      },
+      "erasure": {
+        "telea": {
+          "brain": {
+            "n": 823,
+            "still_tumor_after_erasing_tumor": 0.0109,
+            "still_tumor_after_erasing_tumor_95ci": [
+              0.0058,
+              0.0207
+            ],
+            "still_tumor_after_erasing_elsewhere": 0.9745
+          },
+          "breast": {
+            "n": 111,
+            "still_tumor_after_erasing_tumor": 0.009,
+            "still_tumor_after_erasing_tumor_95ci": [
+              0.0016,
+              0.0493
+            ],
+            "still_tumor_after_erasing_elsewhere": 0.973
+          }
+        },
+        "ns": {
+          "brain": {
+            "n": 823,
+            "still_tumor_after_erasing_tumor": 0.0134,
+            "still_tumor_after_erasing_tumor_95ci": [
+              0.0075,
+              0.0238
+            ],
+            "still_tumor_after_erasing_elsewhere": 0.9745
+          },
+          "breast": {
+            "n": 111,
+            "still_tumor_after_erasing_tumor": 0.009,
+            "still_tumor_after_erasing_tumor_95ci": [
+              0.0016,
+              0.0493
+            ],
+            "still_tumor_after_erasing_elsewhere": 0.973
+          }
+        },
+        "mirror": {
+          "brain": {
+            "n": 224,
+            "still_tumor_after_erasing_tumor": 0.0982,
+            "still_tumor_after_erasing_tumor_95ci": [
+              0.0658,
+              0.1442
+            ],
+            "still_tumor_after_erasing_elsewhere": 0.9821
+          },
+          "breast": {
+            "n": 23,
+            "still_tumor_after_erasing_tumor": 0.2609,
+            "still_tumor_after_erasing_tumor_95ci": [
+              0.1255,
+              0.4647
+            ],
+            "still_tumor_after_erasing_elsewhere": 1.0
+          }
+        },
+        "donor": {
+          "brain": {
+            "n": 823,
+            "still_tumor_after_erasing_tumor": 0.051,
+            "still_tumor_after_erasing_tumor_95ci": [
+              0.038,
+              0.0683
+            ],
+            "still_tumor_after_erasing_elsewhere": 0.9721
+          },
+          "breast": {
+            "n": 111,
+            "still_tumor_after_erasing_tumor": 0.2072,
+            "still_tumor_after_erasing_tumor_95ci": [
+              0.1422,
+              0.2918
+            ],
+            "still_tumor_after_erasing_elsewhere": 0.973
+          }
+        },
+        "shift": {
+          "brain": {
+            "n": 641,
+            "still_tumor_after_erasing_tumor": 0.1092,
+            "still_tumor_after_erasing_tumor_95ci": [
+              0.0873,
+              0.1357
+            ],
+            "still_tumor_after_erasing_elsewhere": 0.9984
+          },
+          "breast": {
+            "n": 75,
+            "still_tumor_after_erasing_tumor": 0.1733,
+            "still_tumor_after_erasing_tumor_95ci": [
+              0.1042,
+              0.2743
+            ],
+            "still_tumor_after_erasing_elsewhere": 0.9733
+          }
+        }
+      },
+      "heatmap": {
+        "brain": {
+          "n": 823,
+          "hottest_pixel_in_tumor": 0.5553
+        },
+        "breast": {
+          "n": 123,
+          "hottest_pixel_in_tumor": 0.8211
+        }
+      }
+    }
+  },
+  "external": {
+    "before": {
+      "new site": {
+        "brain, contrast": {
+          "accepted_by_guard": {
+            "share": 0.2827,
+            "interval": [
+              0.1891,
+              0.3827
+            ],
+            "scans": 375,
+            "patients": 28
+          },
+          "tumors found": {
+            "share": 0.2029,
+            "interval": [
+              0.1085,
+              0.3194
+            ],
+            "scans": 138,
+            "patients": 28
+          },
+          "tumors found, wrong and not sent to review": {
+            "share": 0.2536,
+            "interval": [
+              0.1428,
+              0.3784
+            ],
+            "scans": 138,
+            "patients": 28
+          },
+          "healthy scans cleared": {
+            "share": 0.9198,
+            "interval": [
+              0.881,
+              0.958
+            ],
+            "scans": 237,
+            "patients": 28
+          },
+          "healthy scans cleared, wrong and not sent to review": {
+            "share": 0.0042,
+            "interval": [
+              0.0,
+              0.0135
+            ],
+            "scans": 237,
+            "patients": 28
+          },
+          "roc_auc": 0.5627,
+          "gets_a_clear_answer": 0.2507,
+          "outline_dice": 0.2166
+        },
+        "brain, FLAIR": {
+          "accepted_by_guard": {
+            "share": 0.3608,
+            "interval": [
+              0.2916,
+              0.4279
+            ],
+            "scans": 413,
+            "patients": 30
+          },
+          "tumors found": {
+            "share": 0.3377,
+            "interval": [
+              0.234,
+              0.4436
+            ],
+            "scans": 151,
+            "patients": 30
+          },
+          "tumors found, wrong and not sent to review": {
+            "share": 0.1987,
+            "interval": [
+              0.1235,
+              0.2733
+            ],
+            "scans": 151,
+            "patients": 30
+          },
+          "healthy scans cleared": {
+            "share": 0.9275,
+            "interval": [
+              0.8872,
+              0.9603
+            ],
+            "scans": 262,
+            "patients": 30
+          },
+          "healthy scans cleared, wrong and not sent to review": {
+            "share": 0.0076,
+            "interval": [
+              0.0,
+              0.0197
+            ],
+            "scans": 262,
+            "patients": 30
+          },
+          "roc_auc": 0.634,
+          "gets_a_clear_answer": 0.3002,
+          "outline_dice": 0.3944
+        },
+        "breast, benign lesion": {
+          "accepted_by_guard": {
+            "share": 0.8038,
+            "interval": [
+              0.7681,
+              0.84
+            ],
+            "scans": 637,
+            "patients": 387
+          },
+          "tumors found": {
+            "share": 0.2653,
+            "interval": [
+              0.2281,
+              0.3072
+            ],
+            "scans": 637,
+            "patients": 387
+          },
+          "tumors found, wrong and not sent to review": {
+            "share": 0.1695,
+            "interval": [
+              0.1365,
+              0.2057
+            ],
+            "scans": 637,
+            "patients": 387
+          },
+          "gets_a_clear_answer": 0.2669,
+          "outline_dice": 0.5541
+        },
+        "breast, cancer": {
+          "accepted_by_guard": {
+            "share": 0.8135,
+            "interval": [
+              0.7668,
+              0.8571
+            ],
+            "scans": 311,
+            "patients": 175
+          },
+          "tumors found": {
+            "share": 0.3601,
+            "interval": [
+              0.3003,
+              0.4231
+            ],
+            "scans": 311,
+            "patients": 175
+          },
+          "tumors found, wrong and not sent to review": {
+            "share": 0.1479,
+            "interval": [
+              0.1034,
+              0.193
+            ],
+            "scans": 311,
+            "patients": 175
+          },
+          "gets_a_clear_answer": 0.299,
+          "outline_dice": 0.5531
+        },
+        "breast, lesion covered": {
+          "still says tumor": {
+            "share": 0.0592,
+            "interval": [
+              0.0437,
+              0.075
+            ],
+            "scans": 946,
+            "patients": 562
+          }
+        }
+      },
+      "new patient": {
+        "brain, contrast": {
+          "accepted_by_guard": {
+            "share": 0.2577,
+            "interval": [
+              0.1882,
+              0.3322
+            ],
+            "scans": 260,
+            "patients": 19
+          },
+          "tumors found": {
+            "share": 0.2952,
+            "interval": [
+              0.2117,
+              0.4024
+            ],
+            "scans": 105,
+            "patients": 19
+          },
+          "tumors found, wrong and not sent to review": {
+            "share": 0.1048,
+            "interval": [
+              0.0189,
+              0.2052
+            ],
+            "scans": 105,
+            "patients": 19
+          },
+          "healthy scans cleared": {
+            "share": 0.9226,
+            "interval": [
+              0.8689,
+              0.963
+            ],
+            "scans": 155,
+            "patients": 19
+          },
+          "healthy scans cleared, wrong and not sent to review": {
+            "share": 0.0065,
+            "interval": [
+              0.0,
+              0.0236
+            ],
+            "scans": 155,
+            "patients": 19
+          },
+          "roc_auc": 0.6313,
+          "gets_a_clear_answer": 0.1423,
+          "outline_dice": 0.2784
+        },
+        "brain, FLAIR": {
+          "accepted_by_guard": {
+            "share": 0.386,
+            "interval": [
+              0.3321,
+              0.4391
+            ],
+            "scans": 272,
+            "patients": 20
+          },
+          "tumors found": {
+            "share": 0.3761,
+            "interval": [
+              0.2174,
+              0.5408
+            ],
+            "scans": 109,
+            "patients": 20
+          },
+          "tumors found, wrong and not sent to review": {
+            "share": 0.2018,
+            "interval": [
+              0.0991,
+              0.3113
+            ],
+            "scans": 109,
+            "patients": 20
+          },
+          "healthy scans cleared": {
+            "share": 0.8834,
+            "interval": [
+              0.8289,
+              0.9281
+            ],
+            "scans": 163,
+            "patients": 20
+          },
+          "healthy scans cleared, wrong and not sent to review": {
+            "share": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ],
+            "scans": 163,
+            "patients": 20
+          },
+          "roc_auc": 0.587,
+          "gets_a_clear_answer": 0.3125,
+          "outline_dice": 0.4568
+        },
+        "healthy brains": {
+          "accepted_by_guard": {
+            "share": 0.88,
+            "interval": [
+              0.8,
+              0.94
+            ],
+            "scans": 100,
+            "patients": 25
+          },
+          "healthy scans cleared": {
+            "share": 1.0,
+            "interval": [
+              1.0,
+              1.0
+            ],
+            "scans": 100,
+            "patients": 25
+          },
+          "healthy scans cleared, wrong and not sent to review": {
+            "share": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ],
+            "scans": 100,
+            "patients": 25
+          },
+          "gets_a_clear_answer": 0.87
+        },
+        "breast, benign lesion": {
+          "accepted_by_guard": {
+            "share": 0.8792,
+            "interval": [
+              0.8205,
+              0.9329
+            ],
+            "scans": 149,
+            "patients": 81
+          },
+          "tumors found": {
+            "share": 0.6242,
+            "interval": [
+              0.5274,
+              0.7171
+            ],
+            "scans": 149,
+            "patients": 81
+          },
+          "tumors found, wrong and not sent to review": {
+            "share": 0.0403,
+            "interval": [
+              0.0067,
+              0.0855
+            ],
+            "scans": 149,
+            "patients": 81
+          },
+          "gets_a_clear_answer": 0.4362,
+          "outline_dice": 0.7028
+        },
+        "breast, cancer": {
+          "accepted_by_guard": {
+            "share": 0.9259,
+            "interval": [
+              0.8537,
+              0.977
+            ],
+            "scans": 81,
+            "patients": 45
+          },
+          "tumors found": {
+            "share": 0.7037,
+            "interval": [
+              0.5926,
+              0.8118
+            ],
+            "scans": 81,
+            "patients": 45
+          },
+          "tumors found, wrong and not sent to review": {
+            "share": 0.0247,
+            "interval": [
+              0.0,
+              0.0641
+            ],
+            "scans": 81,
+            "patients": 45
+          },
+          "gets_a_clear_answer": 0.4198,
+          "outline_dice": 0.652
+        },
+        "breast, lesion covered": {
+          "still says tumor": {
+            "share": 0.2049,
+            "interval": [
+              0.1443,
+              0.2677
+            ],
+            "scans": 205,
+            "patients": 114
+          }
+        }
+      }
+    },
+    "after": {
+      "new site": {
+        "brain, contrast": {
+          "accepted_by_guard": {
+            "share": 0.8667,
+            "interval": [
+              0.8083,
+              0.9135
+            ],
+            "scans": 375,
+            "patients": 28
+          },
+          "tumors found": {
+            "share": 0.587,
+            "interval": [
+              0.4592,
+              0.7121
+            ],
+            "scans": 138,
+            "patients": 28
+          },
+          "tumors found, wrong and not sent to review": {
+            "share": 0.087,
+            "interval": [
+              0.0315,
+              0.1725
+            ],
+            "scans": 138,
+            "patients": 28
+          },
+          "healthy scans cleared": {
+            "share": 0.9198,
+            "interval": [
+              0.8664,
+              0.9602
+            ],
+            "scans": 237,
+            "patients": 28
+          },
+          "healthy scans cleared, wrong and not sent to review": {
+            "share": 0.0084,
+            "interval": [
+              0.0,
+              0.0217
+            ],
+            "scans": 237,
+            "patients": 28
+          },
+          "roc_auc": 0.8778,
+          "gets_a_clear_answer": 0.512,
+          "outline_dice": 0.517
+        },
+        "brain, FLAIR": {
+          "accepted_by_guard": {
+            "share": 0.9443,
+            "interval": [
+              0.9064,
+              0.9753
+            ],
+            "scans": 413,
+            "patients": 30
+          },
+          "tumors found": {
+            "share": 0.8808,
+            "interval": [
+              0.8098,
+              0.9367
+            ],
+            "scans": 151,
+            "patients": 30
+          },
+          "tumors found, wrong and not sent to review": {
+            "share": 0.0265,
+            "interval": [
+              0.006,
+              0.058
+            ],
+            "scans": 151,
+            "patients": 30
+          },
+          "healthy scans cleared": {
+            "share": 0.9427,
+            "interval": [
+              0.905,
+              0.9727
+            ],
+            "scans": 262,
+            "patients": 30
+          },
+          "healthy scans cleared, wrong and not sent to review": {
+            "share": 0.0115,
+            "interval": [
+              0.0,
+              0.0254
+            ],
+            "scans": 262,
+            "patients": 30
+          },
+          "roc_auc": 0.9668,
+          "gets_a_clear_answer": 0.7094,
+          "outline_dice": 0.7766
+        },
+        "breast, benign lesion": {
+          "accepted_by_guard": {
+            "share": 0.8728,
+            "interval": [
+              0.8422,
+              0.9033
+            ],
+            "scans": 637,
+            "patients": 387
+          },
+          "tumors found": {
+            "share": 0.8838,
+            "interval": [
+              0.8547,
+              0.9114
+            ],
+            "scans": 637,
+            "patients": 387
+          },
+          "tumors found, wrong and not sent to review": {
+            "share": 0.0188,
+            "interval": [
+              0.0078,
+              0.0329
+            ],
+            "scans": 637,
+            "patients": 387
+          },
+          "gets_a_clear_answer": 0.7425,
+          "outline_dice": 0.8076
+        },
+        "breast, cancer": {
+          "accepted_by_guard": {
+            "share": 0.9164,
+            "interval": [
+              0.882,
+              0.9475
+            ],
+            "scans": 311,
+            "patients": 175
+          },
+          "tumors found": {
+            "share": 0.9132,
+            "interval": [
+              0.8781,
+              0.9474
+            ],
+            "scans": 311,
+            "patients": 175
+          },
+          "tumors found, wrong and not sent to review": {
+            "share": 0.0129,
+            "interval": [
+              0.0,
+              0.0325
+            ],
+            "scans": 311,
+            "patients": 175
+          },
+          "gets_a_clear_answer": 0.8039,
+          "outline_dice": 0.8016
+        },
+        "breast, lesion covered": {
+          "still says tumor": {
+            "share": 0.315,
+            "interval": [
+              0.2796,
+              0.3484
+            ],
+            "scans": 946,
+            "patients": 562
+          }
+        }
+      },
+      "new patient": {
+        "brain, contrast": {
+          "accepted_by_guard": {
+            "share": 0.9962,
+            "interval": [
+              0.9888,
+              1.0
+            ],
+            "scans": 260,
+            "patients": 19
+          },
+          "tumors found": {
+            "share": 0.6667,
+            "interval": [
+              0.5273,
+              0.8
+            ],
+            "scans": 105,
+            "patients": 19
+          },
+          "tumors found, wrong and not sent to review": {
+            "share": 0.0381,
+            "interval": [
+              0.0087,
+              0.0778
+            ],
+            "scans": 105,
+            "patients": 19
+          },
+          "healthy scans cleared": {
+            "share": 0.9742,
+            "interval": [
+              0.9427,
+              1.0
+            ],
+            "scans": 155,
+            "patients": 19
+          },
+          "healthy scans cleared, wrong and not sent to review": {
+            "share": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ],
+            "scans": 155,
+            "patients": 19
+          },
+          "roc_auc": 0.9072,
+          "gets_a_clear_answer": 0.5308,
+          "outline_dice": 0.5517
+        },
+        "brain, FLAIR": {
+          "accepted_by_guard": {
+            "share": 0.9926,
+            "interval": [
+              0.9807,
+              1.0
+            ],
+            "scans": 272,
+            "patients": 20
+          },
+          "tumors found": {
+            "share": 0.8532,
+            "interval": [
+              0.7586,
+              0.9369
+            ],
+            "scans": 109,
+            "patients": 20
+          },
+          "tumors found, wrong and not sent to review": {
+            "share": 0.0367,
+            "interval": [
+              0.0083,
+              0.0729
+            ],
+            "scans": 109,
+            "patients": 20
+          },
+          "healthy scans cleared": {
+            "share": 0.9877,
+            "interval": [
+              0.9685,
+              1.0
+            ],
+            "scans": 163,
+            "patients": 20
+          },
+          "healthy scans cleared, wrong and not sent to review": {
+            "share": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ],
+            "scans": 163,
+            "patients": 20
+          },
+          "roc_auc": 0.9851,
+          "gets_a_clear_answer": 0.7831,
+          "outline_dice": 0.7755
+        },
+        "healthy brains": {
+          "accepted_by_guard": {
+            "share": 1.0,
+            "interval": [
+              1.0,
+              1.0
+            ],
+            "scans": 100,
+            "patients": 25
+          },
+          "healthy scans cleared": {
+            "share": 1.0,
+            "interval": [
+              1.0,
+              1.0
+            ],
+            "scans": 100,
+            "patients": 25
+          },
+          "healthy scans cleared, wrong and not sent to review": {
+            "share": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ],
+            "scans": 100,
+            "patients": 25
+          },
+          "gets_a_clear_answer": 1.0
+        },
+        "breast, benign lesion": {
+          "accepted_by_guard": {
+            "share": 0.9799,
+            "interval": [
+              0.9539,
+              1.0
+            ],
+            "scans": 149,
+            "patients": 81
+          },
+          "tumors found": {
+            "share": 0.9732,
+            "interval": [
+              0.9463,
+              0.9934
+            ],
+            "scans": 149,
+            "patients": 81
+          },
+          "tumors found, wrong and not sent to review": {
+            "share": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ],
+            "scans": 149,
+            "patients": 81
+          },
+          "gets_a_clear_answer": 0.9128,
+          "outline_dice": 0.8854
+        },
+        "breast, cancer": {
+          "accepted_by_guard": {
+            "share": 1.0,
+            "interval": [
+              1.0,
+              1.0
+            ],
+            "scans": 81,
+            "patients": 45
+          },
+          "tumors found": {
+            "share": 1.0,
+            "interval": [
+              1.0,
+              1.0
+            ],
+            "scans": 81,
+            "patients": 45
+          },
+          "tumors found, wrong and not sent to review": {
+            "share": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ],
+            "scans": 81,
+            "patients": 45
+          },
+          "gets_a_clear_answer": 0.9136,
+          "outline_dice": 0.8367
+        },
+        "breast, lesion covered": {
+          "still says tumor": {
+            "share": 0.5463,
+            "interval": [
+              0.466,
+              0.6269
+            ],
+            "scans": 205,
+            "patients": 114
+          }
+        }
+      }
     }
   },
   "gradcam": {
     "brain": {
-      "n": 824,
-      "hottest_pixel_in_tumor": 0.551,
+      "n": 823,
+      "hottest_pixel_in_tumor": 0.5553,
       "hottest_pixel_95ci": [
-        0.5169,
-        0.5846
+        0.5212,
+        0.5889
       ],
-      "image_centre_in_tumor": 0.1214,
-      "random_pixel_in_tumor": 0.0189,
-      "heat_inside_tumor": 0.1835
+      "image_centre_in_tumor": 0.1264,
+      "random_pixel_in_tumor": 0.0194,
+      "heat_inside_tumor": 0.1887
     },
     "breast": {
-      "n": 115,
-      "hottest_pixel_in_tumor": 0.8522,
+      "n": 123,
+      "hottest_pixel_in_tumor": 0.8211,
       "hottest_pixel_95ci": [
-        0.776,
-        0.9056
+        0.744,
+        0.8788
       ],
-      "image_centre_in_tumor": 0.2783,
-      "random_pixel_in_tumor": 0.087,
-      "heat_inside_tumor": 0.3996
+      "image_centre_in_tumor": 0.2602,
+      "random_pixel_in_tumor": 0.09,
+      "heat_inside_tumor": 0.4339
     }
   },
   "erasure": {
     "brain": {
-      "n": 824,
-      "still_tumor_after_erasing_tumor": 0.0182,
+      "n": 823,
+      "still_tumor_after_erasing_tumor": 0.0109,
       "still_tumor_after_erasing_tumor_95ci": [
-        0.0111,
-        0.0298
+        0.0058,
+        0.0207
       ],
-      "still_tumor_after_erasing_elsewhere": 0.9806
+      "still_tumor_after_erasing_elsewhere": 0.9696
     },
     "breast": {
-      "n": 105,
-      "still_tumor_after_erasing_tumor": 0.0095,
+      "n": 112,
+      "still_tumor_after_erasing_tumor": 0.0089,
       "still_tumor_after_erasing_tumor_95ci": [
-        0.0017,
-        0.052
+        0.0016,
+        0.0488
       ],
-      "still_tumor_after_erasing_elsewhere": 0.9333
+      "still_tumor_after_erasing_elsewhere": 0.9554
     }
   },
   "outlines": {
     "brain": {
       "n": 860,
-      "mean_dice": 0.791,
-      "median_dice": 0.8858,
-      "touches_the_tumor": 0.95,
-      "strongest_pixel_in_tumor": 0.9337,
-      "drawn_on_healthy_scans": 0.0071
+      "mean_dice": 0.8196,
+      "median_dice": 0.8947,
+      "touches_the_tumor": 0.9744,
+      "strongest_pixel_in_tumor": 0.9547,
+      "drawn_on_healthy_scans": 0.0286
     },
     "breast": {
       "n": 130,
-      "mean_dice": 0.7644,
-      "median_dice": 0.8601,
-      "touches_the_tumor": 0.9769,
-      "strongest_pixel_in_tumor": 0.9462,
-      "drawn_on_healthy_scans": 0.7407
+      "mean_dice": 0.7695,
+      "median_dice": 0.8801,
+      "touches_the_tumor": 0.9692,
+      "strongest_pixel_in_tumor": 0.9385,
+      "drawn_on_healthy_scans": 0.4444
     }
   },
   "second_opinion": {
@@ -541,65 +1477,65 @@
       "test_scans": 1000,
       "covered_scans": 818,
       "before": {
-        "answered": 0.913,
-        "right_when_answered": 0.988,
-        "tumors_called_normal": 11,
-        "healthy_scans_sent_to_review": 2,
-        "covered_tumor_still_called_tumor": 0.0575
+        "answered": 0.864,
+        "right_when_answered": 0.9861,
+        "tumors_called_normal": 12,
+        "healthy_scans_sent_to_review": 8,
+        "covered_tumor_still_called_tumor": 0.0232
       },
       "with_second_opinion": {
-        "answered": 0.9,
-        "right_when_answered": 0.9933,
-        "tumors_called_normal": 6,
-        "healthy_scans_sent_to_review": 3,
-        "covered_tumor_still_called_tumor": 0.0379
+        "answered": 0.859,
+        "right_when_answered": 0.9895,
+        "tumors_called_normal": 9,
+        "healthy_scans_sent_to_review": 10,
+        "covered_tumor_still_called_tumor": 0.0232
       }
     },
     "breast": {
       "test_scans": 157,
       "covered_scans": 120,
       "before": {
-        "answered": 0.7197,
-        "right_when_answered": 0.9912,
+        "answered": 0.5987,
+        "right_when_answered": 0.9787,
         "tumors_called_normal": 1,
-        "healthy_scans_sent_to_review": 12,
-        "covered_tumor_still_called_tumor": 0.0917
+        "healthy_scans_sent_to_review": 23,
+        "covered_tumor_still_called_tumor": 0.0667
       },
       "with_second_opinion": {
-        "answered": 0.6561,
-        "right_when_answered": 1.0,
+        "answered": 0.5924,
+        "right_when_answered": 0.9892,
         "tumors_called_normal": 0,
-        "healthy_scans_sent_to_review": 21,
-        "covered_tumor_still_called_tumor": 0.0917
+        "healthy_scans_sent_to_review": 23,
+        "covered_tumor_still_called_tumor": 0.0667
       }
     }
   },
   "outliner_own_answer": {
     "brain": {
-      "accuracy": 0.901,
+      "accuracy": 0.966,
       "accuracy_95ci": [
-        0.8809,
-        0.918
+        0.9529,
+        0.9756
       ],
       "precision": 1.0,
-      "recall": 0.8849,
+      "recall": 0.9605,
       "recall_95ci": [
-        0.8618,
-        0.9045
+        0.9453,
+        0.9716
       ],
-      "f1": 0.9389,
+      "f1": 0.9798,
       "specificity": 1.0,
       "specificity_95ci": [
         0.9733,
         1.0
       ],
-      "balanced_accuracy": 0.9424,
+      "balanced_accuracy": 0.9802,
       "baseline_accuracy": 0.86,
       "confusion_matrix": {
         "tn": 140,
         "fp": 0,
-        "fn": 99,
-        "tp": 761
+        "fn": 34,
+        "tp": 826
       }
     },
     "breast": {
@@ -608,25 +1544,25 @@
         0.8635,
         0.951
       ],
-      "precision": 0.968,
-      "recall": 0.9308,
+      "precision": 0.9756,
+      "recall": 0.9231,
       "recall_95ci": [
-        0.8737,
-        0.9632
+        0.8642,
+        0.9577
       ],
-      "f1": 0.949,
-      "specificity": 0.8519,
+      "f1": 0.9486,
+      "specificity": 0.8889,
       "specificity_95ci": [
-        0.6752,
-        0.9408
+        0.7194,
+        0.9615
       ],
-      "balanced_accuracy": 0.8913,
+      "balanced_accuracy": 0.906,
       "baseline_accuracy": 0.828,
       "confusion_matrix": {
-        "tn": 23,
-        "fp": 4,
-        "fn": 9,
-        "tp": 121
+        "tn": 24,
+        "fp": 3,
+        "fn": 10,
+        "tp": 120
       }
     }
   }

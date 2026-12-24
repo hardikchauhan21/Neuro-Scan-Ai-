@@ -6,6 +6,9 @@ import './About.css'
 const datasets = [
   { name: 'BRISC 2025', desc: 'Brain MRI: glioma, meningioma, pituitary tumor and no tumor.', color: '#2563EB' },
   { name: 'BUSI', desc: 'Breast ultrasound: benign, malignant and normal.', color: '#10B981' },
+  { name: 'TCGA-LGG', desc: 'Brain MRI of 110 glioma patients from 5 hospitals.', color: '#7C3AED' },
+  { name: 'IXI', desc: 'Brain MRI of 100 healthy adults.', color: '#D97706' },
+  { name: 'BUS-BRA', desc: 'Breast ultrasound of 1,064 patients from 4 scanners.', color: '#DB2777' },
 ]
 
 const steps = [
@@ -18,7 +21,7 @@ const steps = [
 
 const limits = [
   'It is a student research project, not a medical device, and it has never been tested in a clinic.',
-  'It learned from two public datasets. Scans from another hospital or scanner may give wrong answers.',
+  'It works less well on scans from hospitals and scanners it has not learned from. See Model results.',
   'When it suspects a tumor, the model draws its own outline. The outline can be wrong, and a heatmap is not an outline.',
   'Upload public or anonymised scans only. Files are not kept after the answer.',
 ]

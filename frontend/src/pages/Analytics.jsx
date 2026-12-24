@@ -37,7 +37,9 @@ export default function Analytics() {
 
   const { test, gradcam, comparison, outlines, second_opinion: opinion } = evaluation
   const { tn, fp, fn, tp } = test.all.confusion_matrix
-  const { original, counterfactual: served } = comparison ?? {}
+  const { original, multisite: served } = comparison ?? {}
+  const outside = evaluation.external?.after['new site']
+  const outsideBefore = evaluation.external?.before['new site']
   // "shift" is the way of covering a tumor that training never used, so it is the fair test.
   const covered = (model, organ) => model.erasure.shift[organ].still_tumor_after_erasing_tumor
   const missed = (rule) => opinion.brain[rule].tumors_called_normal + opinion.breast[rule].tumors_called_normal
@@ -50,6 +52,8 @@ export default function Analytics() {
   const findings = [
     served && ['The first model scored higher but looked in the wrong place',
       `With the tumor covered up, it still said "Tumor" for ${percent(covered(original, 'brain'), 0)} of brain scans. This model does so for ${percent(covered(served, 'brain'), 0)}. That is better, not perfect.`],
+    outside && ['It is weaker at other hospitals',
+      `At hospitals it never learned from, it finds ${percent(outside['brain, contrast']['tumors found'].share, 0)} of brain tumors on contrast scans and ${percent(outside['brain, FLAIR']['tumors found'].share, 0)} on FLAIR scans. Before it learned from several hospitals, it found ${percent(outsideBefore['brain, contrast']['tumors found'].share, 0)} and ${percent(outsideBefore['brain, FLAIR']['tumors found'].share, 0)}.`],
     ['Tumors are missed',
       `${fn} of ${fn + tp} tumor scans were called normal. Never use this app to rule a tumor out.`],
     outlines && ['The outline is a guess',

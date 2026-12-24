@@ -23,6 +23,8 @@ from src.guard import ORGANS, ScanGuard
 from src.settings import REVIEW_BELOW
 
 COMPARISON = Path("reports/counterfactual.json")
+# Patients from other hospitals, before and after training on more than one (scripts/evaluate_external.py)
+EXTERNAL = {"before": Path("reports/external_before.json"), "after": Path("reports/external.json")}
 OUT = Path("reports/evaluation.json")
 
 
@@ -106,6 +108,8 @@ def main():
 
     if COMPARISON.exists():
         report["comparison"] = json.loads(COMPARISON.read_text())
+    if all(p.exists() for p in EXTERNAL.values()):
+        report["external"] = {k: json.loads(p.read_text()) for k, p in EXTERNAL.items()}
     OUT.parent.mkdir(exist_ok=True)
     if OUT.exists():  # keep the sections written by scripts/evaluate_*.py
         old = json.loads(OUT.read_text())

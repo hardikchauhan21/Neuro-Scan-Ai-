@@ -1,0 +1,382 @@
+{
+  "new site": {
+    "brain, contrast": {
+      "accepted_by_guard": {
+        "share": 0.8667,
+        "interval": [
+          0.8083,
+          0.9135
+        ],
+        "scans": 375,
+        "patients": 28
+      },
+      "tumors found": {
+        "share": 0.587,
+        "interval": [
+          0.4592,
+          0.7121
+        ],
+        "scans": 138,
+        "patients": 28
+      },
+      "tumors found, wrong and not sent to review": {
+        "share": 0.087,
+        "interval": [
+          0.0315,
+          0.1725
+        ],
+        "scans": 138,
+        "patients": 28
+      },
+      "healthy scans cleared": {
+        "share": 0.9198,
+        "interval": [
+          0.8664,
+          0.9602
+        ],
+        "scans": 237,
+        "patients": 28
+      },
+      "healthy scans cleared, wrong and not sent to review": {
+        "share": 0.0084,
+        "interval": [
+          0.0,
+          0.0217
+        ],
+        "scans": 237,
+        "patients": 28
+      },
+      "roc_auc": 0.8778,
+      "gets_a_clear_answer": 0.512,
+      "outline_dice": 0.517
+    },
+    "brain, FLAIR": {
+      "accepted_by_guard": {
+        "share": 0.9443,
+        "interval": [
+          0.9064,
+          0.9753
+        ],
+        "scans": 413,
+        "patients": 30
+      },
+      "tumors found": {
+        "share": 0.8808,
+        "interval": [
+          0.8098,
+          0.9367
+        ],
+        "scans": 151,
+        "patients": 30
+      },
+      "tumors found, wrong and not sent to review": {
+        "share": 0.0265,
+        "interval": [
+          0.006,
+          0.058
+        ],
+        "scans": 151,
+        "patients": 30
+      },
+      "healthy scans cleared": {
+        "share": 0.9427,
+        "interval": [
+          0.905,
+          0.9727
+        ],
+        "scans": 262,
+        "patients": 30
+      },
+      "healthy scans cleared, wrong and not sent to review": {
+        "share": 0.0115,
+        "interval": [
+          0.0,
+          0.0254
+        ],
+        "scans": 262,
+        "patients": 30
+      },
+      "roc_auc": 0.9668,
+      "gets_a_clear_answer": 0.7094,
+      "outline_dice": 0.7766
+    },
+    "breast, benign lesion": {
+      "accepted_by_guard": {
+        "share": 0.8728,
+        "interval": [
+          0.8422,
+          0.9033
+        ],
+        "scans": 637,
+        "patients": 387
+      },
+      "tumors found": {
+        "share": 0.8838,
+        "interval": [
+          0.8547,
+          0.9114
+        ],
+        "scans": 637,
+        "patients": 387
+      },
+      "tumors found, wrong and not sent to review": {
+        "share": 0.0188,
+        "interval": [
+          0.0078,
+          0.0329
+        ],
+        "scans": 637,
+        "patients": 387
+      },
+      "gets_a_clear_answer": 0.7425,
+      "outline_dice": 0.8076
+    },
+    "breast, cancer": {
+      "accepted_by_guard": {
+        "share": 0.9164,
+        "interval": [
+          0.882,
+          0.9475
+        ],
+        "scans": 311,
+        "patients": 175
+      },
+      "tumors found": {
+        "share": 0.9132,
+        "interval": [
+          0.8781,
+          0.9474
+        ],
+        "scans": 311,
+        "patients": 175
+      },
+      "tumors found, wrong and not sent to review": {
+        "share": 0.0129,
+        "interval": [
+          0.0,
+          0.0325
+        ],
+        "scans": 311,
+        "patients": 175
+      },
+      "gets_a_clear_answer": 0.8039,
+      "outline_dice": 0.8016
+    },
+    "breast, lesion covered": {
+      "still says tumor": {
+        "share": 0.315,
+        "interval": [
+          0.2796,
+          0.3484
+        ],
+        "scans": 946,
+        "patients": 562
+      }
+    }
+  },
+  "new patient": {
+    "brain, contrast": {
+      "accepted_by_guard": {
+        "share": 0.9962,
+        "interval": [
+          0.9888,
+          1.0
+        ],
+        "scans": 260,
+        "patients": 19
+      },
+      "tumors found": {
+        "share": 0.6667,
+        "interval": [
+          0.5273,
+          0.8
+        ],
+        "scans": 105,
+        "patients": 19
+      },
+      "tumors found, wrong and not sent to review": {
+        "share": 0.0381,
+        "interval": [
+          0.0087,
+          0.0778
+        ],
+        "scans": 105,
+        "patients": 19
+      },
+      "healthy scans cleared": {
+        "share": 0.9742,
+        "interval": [
+          0.9427,
+          1.0
+        ],
+        "scans": 155,
+        "patients": 19
+      },
+      "healthy scans cleared, wrong and not sent to review": {
+        "share": 0.0,
+        "interval": [
+          0.0,
+          0.0
+        ],
+        "scans": 155,
+        "patients": 19
+      },
+      "roc_auc": 0.9072,
+      "gets_a_clear_answer": 0.5308,
+      "outline_dice": 0.5517
+    },
+    "brain, FLAIR": {
+      "accepted_by_guard": {
+        "share": 0.9926,
+        "interval": [
+          0.9807,
+          1.0
+        ],
+        "scans": 272,
+        "patients": 20
+      },
+      "tumors found": {
+        "share": 0.8532,
+        "interval": [
+          0.7586,
+          0.9369
+        ],
+        "scans": 109,
+        "patients": 20
+      },
+      "tumors found, wrong and not sent to review": {
+        "share": 0.0367,
+        "interval": [
+          0.0083,
+          0.0729
+        ],
+        "scans": 109,
+        "patients": 20
+      },
+      "healthy scans cleared": {
+        "share": 0.9877,
+        "interval": [
+          0.9685,
+          1.0
+        ],
+        "scans": 163,
+        "patients": 20
+      },
+      "healthy scans cleared, wrong and not sent to review": {
+        "share": 0.0,
+        "interval": [
+          0.0,
+          0.0
+        ],
+        "scans": 163,
+        "patients": 20
+      },
+      "roc_auc": 0.9851,
+      "gets_a_clear_answer": 0.7831,
+      "outline_dice": 0.7755
+    },
+    "healthy brains": {
+      "accepted_by_guard": {
+        "share": 1.0,
+        "interval": [
+          1.0,
+          1.0
+        ],
+        "scans": 100,
+        "patients": 25
+      },
+      "healthy scans cleared": {
+        "share": 1.0,
+        "interval": [
+          1.0,
+          1.0
+        ],
+        "scans": 100,
+        "patients": 25
+      },
+      "healthy scans cleared, wrong and not sent to review": {
+        "share": 0.0,
+        "interval": [
+          0.0,
+          0.0
+        ],
+        "scans": 100,
+        "patients": 25
+      },
+      "gets_a_clear_answer": 1.0
+    },
+    "breast, benign lesion": {
+      "accepted_by_guard": {
+        "share": 0.9799,
+        "interval": [
+          0.9539,
+          1.0
+        ],
+        "scans": 149,
+        "patients": 81
+      },
+      "tumors found": {
+        "share": 0.9732,
+        "interval": [
+          0.9463,
+          0.9934
+        ],
+        "scans": 149,
+        "patients": 81
+      },
+      "tumors found, wrong and not sent to review": {
+        "share": 0.0,
+        "interval": [
+          0.0,
+          0.0
+        ],
+        "scans": 149,
+        "patients": 81
+      },
+      "gets_a_clear_answer": 0.9128,
+      "outline_dice": 0.8854
+    },
+    "breast, cancer": {
+      "accepted_by_guard": {
+        "share": 1.0,
+        "interval": [
+          1.0,
+          1.0
+        ],
+        "scans": 81,
+        "patients": 45
+      },
+      "tumors found": {
+        "share": 1.0,
+        "interval": [
+          1.0,
+          1.0
+        ],
+        "scans": 81,
+        "patients": 45
+      },
+      "tumors found, wrong and not sent to review": {
+        "share": 0.0,
+        "interval": [
+          0.0,
+          0.0
+        ],
+        "scans": 81,
+        "patients": 45
+      },
+      "gets_a_clear_answer": 0.9136,
+      "outline_dice": 0.8367
+    },
+    "breast, lesion covered": {
+      "still says tumor": {
+        "share": 0.5463,
+        "interval": [
+          0.466,
+          0.6269
+        ],
+        "scans": 205,
+        "patients": 114
+      }
+    }
+  }
+}

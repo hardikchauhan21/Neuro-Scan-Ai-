@@ -1,6 +1,6 @@
 # NeuroScan AI
 
-A web app that screens **brain MRI** and **breast ultrasound** images for tumors. My first model scored 98%, but tests showed it was not looking at the tumor. This one was trained so that it has to.
+A web app that screens **brain MRI** and **breast ultrasound** images for tumors. My first model scored 98%, but it was not looking at the tumor. My second one was, but it failed at other hospitals. This is the third.
 
 EfficientNet-B0 (PyTorch) behind a FastAPI service, with a React app. It returns a prediction, an outline of the suspected tumor from a second network, a Grad-CAM heatmap, and two kinds of "I don't know": one for unsure predictions and one for pictures that are not scans.
 
@@ -10,38 +10,39 @@ EfficientNet-B0 (PyTorch) behind a FastAPI service, with a React app. It returns
 
 ## What I found
 
-The first model was right on **98.0%** of 1,157 test scans. Then I painted the tumors out of those scans, and it **still said "tumor" for 94% of the brain scans**. It had learned some other clue in the dataset. In a hospital, that clue would be gone.
+**1. The first model was right for the wrong reason.** It was right on 98.0% of 1,157 test scans. Then I painted the tumors out of those scans, and it still said "tumor" for 94% of the brain scans. It had learned some other clue in the dataset. So I trained a second model on pairs: the scan with its tumor, and the same scan with the tumor covered, labelled "normal".
 
-So I trained a second model on pairs: the scan with its tumor, and the same scan with the tumor covered, labelled "normal". Both were tested on the same scans, with a way of covering tumors that the second model had never seen.
+**2. The second model failed at other hospitals.** I collected scans from places it had never seen. It found only 20 to 34% of the brain tumors there. So I trained it further with scans from more hospitals, and kept three hospitals and two ultrasound scanners out of training for the test.
 
-| Test | First model | This model |
-| --- | --- | --- |
-| Still says "tumor" with the tumor covered, brain | 94.5% | **22.3%** |
-| Still says "tumor" with the tumor covered, breast | 70.3% | **18.1%** |
-| Heatmap peak is inside the tumor, brain | 22.9% | **55.1%** |
-| Healthy breast scans cleared | 66.7% | **96.3%** |
-| Accuracy, brain (1,000 scans) | **99.4%** | 96.4% |
-| Accuracy, breast (157 scans) | 89.2% | 89.8% |
-| Tumors found, all scans | **98.6%** | 94.8% |
+| Hospitals and scanners never used in training | Scans (patients) | Second model | This model (95% interval) |
+| --- | --- | --- | --- |
+| Brain tumors found, contrast MRI | 138 (28) | 20% | **59%** (46 to 71) |
+| Brain tumors found, FLAIR MRI | 151 (30) | 34% | **88%** (81 to 94) |
+| Slices without tumor cleared, contrast | 237 (28) | 92% | 92% (87 to 96) |
+| Slices without tumor cleared, FLAIR | 262 (30) | 93% | 94% (91 to 97) |
+| Benign breast lesions found | 637 (387) | 27% | **88%** (85 to 91) |
+| Breast cancers found | 311 (175) | 36% | **91%** (88 to 95) |
 
-I gave up three points of accuracy on brain scans for a model that depends far more on the tumor. It is still not fixed: 22% is not zero, and it misses 51 of 990 tumors.
+It still misses 4 in 10 tumors on contrast scans from a new hospital. Most of those misses are refused or marked for review, but 9% are not.
 
-**A second opinion.** The heatmap only shows roughly where the model looked. So I trained a second network to draw the tumor's outline, using the outlines doctors drew. If it marks something and the first network says "normal", or the other way round, the app gives no clear answer and marks the scan for review.
+**3. The original tests still hold.** All three models, same 1,157 scans. Tumors are covered in a way that training never used.
 
-| Test on 1,157 scans | Brain | Breast |
-| --- | --- | --- |
-| Overlap with the doctor's outline (Dice, 1 is perfect) | 0.79 | 0.76 |
-| Outline touches the tumor | 95.0% | 97.7% |
-| Tumors confidently called normal, before | 11 of 860 | 1 of 130 |
-| Tumors confidently called normal, with the second opinion | **6 of 860** | **0 of 130** |
-| Scans that get a clear answer, before and after | 91.3%, then 90.0% | 72.0%, then 65.6% |
+| Test | First model | Second model | This model |
+| --- | --- | --- | --- |
+| Still says "tumor" with the tumor covered, brain | 94.5% | 22.3% | **10.9%** |
+| Still says "tumor" with the tumor covered, breast | 70.3% | 18.1% | **17.3%** |
+| Heatmap peak is inside the tumor, brain | 22.9% | 55.1% | **55.5%** |
+| Accuracy, brain (1,000 scans) | **99.4%** | 96.4% | 96.3% |
+| Accuracy, breast (157 scans) | 89.2% | 89.8% | **92.4%** |
+| Healthy breast scans cleared (27) | 66.7% | **96.3%** | 81.5% |
+| Tumors found, all scans | **98.6%** | 94.8% | 95.6% |
 
-The price is on breast scans. The second network marks something in 20 of 27 healthy ones, so 21 of them now go to review instead of 12. I also hoped it could replace the first network. It could not: by itself it finds only 88.5% of brain tumors.
+**A second opinion.** A second network draws the tumor's outline (Dice 0.82 brain, 0.77 breast, where 1 is a perfect match with the doctor's outline). If it marks something and the first network says "normal", or the other way round, the app marks the scan for review. This cuts tumors confidently called normal from 13 to 9 of 990.
 
-Two more checks:
+**Two more checks**
 
-- **Repeated scans.** 66% of test scans look almost the same as one the first model trained on. I removed all of those from the second model's training data.
-- **Pictures that are not scans.** Without a guard, the model calls 95% of ordinary photos "Normal". The guard refuses 497 of 500 photos and accepts 98.5% of real scans.
+- **Repeated scans.** 66% of test scans look almost the same as one the first model trained on. I removed all of those from later training. No patient from the new collections is on both sides, and I found no near copies between the old and new collections.
+- **Pictures that are not scans.** A guard refuses 487 of 500 ordinary photos and accepts 98.6% of real scans.
 
 ## How it works
 
@@ -54,8 +55,8 @@ upload ─► read PNG / JPG / NIfTI ─► EfficientNet-B0 ─► guard: is thi
 ```
 
 - **Guard** ([src/guard.py](src/guard.py)). PCA on the network's features learns what real scans look like. Pictures far from that are refused. It also tells brain from breast.
-- **Outline network** ([models/outliner.py](models/outliner.py)). An EfficientNet-B0 with a small decoder that merges coarse and fine feature maps. It learned from the same covered and uncovered scans; where the tumor is covered, the right outline is empty.
-- **Needs review.** Below 90% confidence, or when the two networks disagree, the app does not give a clear answer. Otherwise it is right on 99.3% of brain scans and on all 103 breast scans that it answers.
+- **Outline network** ([models/outliner.py](models/outliner.py)). An EfficientNet-B0 with a small decoder that merges coarse and fine feature maps. It learned from the same covered and uncovered scans. Where the tumor is covered, the right outline is empty.
+- **Needs review.** Below 90% confidence, or when the two networks disagree, the app does not give a clear answer. It answers 86% of brain scans and 59% of breast scans, and is right on 99% of those.
 - **Grad-CAM in one forward pass** ([src/cam.py](src/cam.py)). This network ends in average pooling and one linear layer, so the gradients are constants and no backward pass is needed. A test compares it with the reference library.
 - **NIfTI volumes.** The app scores the middle 60% of slices and shows the most suspicious one. Taking the worst of many slices raises false alarms, and I have not measured by how much.
 
@@ -88,27 +89,42 @@ Download BRISC 2025 ([paper](https://arxiv.org/abs/2506.14318)) and BUSI ([paper
 ```bash
 python scripts/merge_datasets.py && python scripts/check_leakage.py
 python train.py                          # the first model
-python scripts/train_counterfactual.py   # the main network; about 40 minutes on 4 CPU cores
+python scripts/train_counterfactual.py   # the second model; about 40 minutes on 4 CPU cores
 python scripts/train_outliner.py         # the outline network; about 35 minutes
-make evaluate                            # writes reports/evaluation.json
+python scripts/prepare_external.py --lgg DIR --ixi DIR --busbra DIR      # the other hospitals
+python scripts/train_multisite.py main && python scripts/train_multisite.py outline    # about 50 minutes
+make evaluate                            # writes reports/
 ```
 
 | Path | What it is |
 | --- | --- |
 | `api.py`, `src/inference.py` | Service, file reading and prediction |
 | `src/` | Dataset, guard, Grad-CAM, tumor erasing |
-| `train.py`, `evaluate.py`, `scripts/` | Training and every check in the table above |
+| `train.py`, `evaluate.py`, `scripts/` | Training and every check in the tables above |
 | `reports/` | Results as JSON |
 | `frontend/` | React app |
-| `tests/` | 39 tests: `make test` |
+| `tests/` | 44 tests: `make test` |
 
 More: [interview guide](docs/INTERVIEW_GUIDE.md) and [model card](docs/MODEL_CARD.md).
 
 ## Limits
 
-- Two public datasets, one binary question. No clinical testing.
-- No patient IDs, so scans of one patient may sit in both training and test. The near-copy check only catches images that look alike.
-- Only 27 healthy breast scans in the test set, so the true share that is cleared could be anywhere from 82% to 99%.
-- Covering a tumor leaves other signs, such as swelling. Some of the 22% may be fair answers.
-- I compared three ways to combine the two networks on the test set and they came out close, so the 12 to 6 drop may be slightly flattering.
-- The guard was tested on photos and drawn patterns, not on other medical images such as a chest X-ray. 6 of 100 drawn patterns got past it.
+- One binary question, public data, no clinical testing.
+- **Breast scans from another scanner: false alarms are unknown.** Every image in that collection shows a lesion, so there was no healthy scan to test on.
+- **Part of the breast gain is a shortcut.** With the lesion covered, it still says "tumor" for 32% of scans from new scanners, and for 55% from the two scanners it trained on. For those two it has partly learned "this scanner means lesion".
+- The new brain scans are all one tumor type, lower-grade glioma. The healthy brains come from one place (IXI, London) that is also in training.
+- BRISC and BUSI have no patient IDs, so scans of one patient may sit in both training and the original test.
+- More scans go to review than before: 14% of brain and 41% of breast scans, including 23 of 27 healthy breast scans.
+- The guard is a little weaker than before, because "scan" now covers more kinds of picture. It lets through 13 of 500 photos (3 before) and 21 of 100 drawn patterns (6 before).
+
+## Sources
+
+BRISC 2025 and BUSI (above), [TCGA-LGG with outlines](https://huggingface.co/datasets/gymprathap/Brain-MRI-LGG-Segmentation) (originally by [Buda and others](https://www.kaggle.com/datasets/mateuszbuda/lgg-mri-segmentation)), [IXI](https://brain-development.org/ixi-dataset/) and [BUS-BRA](https://huggingface.co/datasets/UltraBench/BUS-BRA). No scans are included here except the example in the screenshot.
+
+## License
+
+The code is under the [MIT license](LICENSE). The trained models learned from the datasets above, which keep their own terms, so use the models for research and learning only.
+
+## Credits
+
+Built by [Hardik Chauhan](https://github.com/hardikchauhan21), with help from Claude (Anthropic).
