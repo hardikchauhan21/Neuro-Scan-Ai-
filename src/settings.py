@@ -4,6 +4,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 MODEL_PATH = Path(os.environ.get("MODEL_PATH", ROOT / "best_model.pth"))
+OUTLINE_PATH = Path(os.environ.get("OUTLINE_PATH", ROOT / "outline_model.pth"))
 GUARD_PATH = Path(os.environ.get("GUARD_PATH", ROOT / "guard.npz"))
 REPORT_PATH = Path(os.environ.get("REPORT_PATH", ROOT / "reports/evaluation.json"))
 

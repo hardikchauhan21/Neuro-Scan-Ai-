@@ -113,7 +113,10 @@ def predict(request: Request, image: UploadFile = File(...)):
         "tumor_prob": result.tumor_prob,
         "organ": result.organ,
         "needs_review": result.needs_review,
+        "networks_disagree": result.networks_disagree,
         "gradcam_image": to_base64_jpeg(result.heatmap),
+        "outline_image": to_base64_jpeg(result.outline) if result.outline else None,
+        "outline_share": round(result.outline_share, 4),
         "original_image": "data:image/jpeg;base64," + to_base64_jpeg(result.scan),
         "inference_time": f"{seconds:.3f}",
     }

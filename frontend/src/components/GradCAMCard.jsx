@@ -1,9 +1,9 @@
 import { motion } from 'framer-motion'
-import { Download, Flame, ZoomIn, Brain } from 'lucide-react'
+import { Download, Flame, ZoomIn, Brain, Target } from 'lucide-react'
 import { useState } from 'react'
 import './GradCAMCard.css'
 
-export default function GradCAMCard({ originalImage, gradcamImage }) {
+export default function GradCAMCard({ originalImage, gradcamImage, outlineImage, outlineShare }) {
   const [zoomed, setZoomed] = useState(null)
   const isNiftiPlaceholder = originalImage === 'nifti-placeholder'
 
@@ -18,6 +18,8 @@ export default function GradCAMCard({ originalImage, gradcamImage }) {
   const gradcamSrc = gradcamImage
     ? `data:image/jpeg;base64,${gradcamImage}`
     : null
+
+  const zoomedSrc = { original: originalImage, gradcam: gradcamSrc, outline: outlineImage }[zoomed]
 
   return (
     <div className="gradcam-wrapper">
@@ -59,6 +61,29 @@ export default function GradCAMCard({ originalImage, gradcamImage }) {
             <span className="panel-note">Input to model</span>
           </div>
         </motion.div>
+
+        {/* Outline drawn by the network itself */}
+        {outlineImage && (
+          <motion.div
+            className="gradcam-panel"
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.05 }}
+          >
+            <div className="gradcam-panel-header">
+              <span className="badge badge-warning"><Target size={12} /> Suspected tumor</span>
+              <button className="zoom-btn" onClick={() => setZoomed('outline')} aria-label="Enlarge the outline">
+                <ZoomIn size={14} />
+              </button>
+            </div>
+            <div className="gradcam-image-wrap">
+              <img src={outlineImage} alt="Scan with the suspected tumor outlined" className="gradcam-image" />
+            </div>
+            <div className="gradcam-panel-footer">
+              <span className="panel-note">Drawn by a second network. Covers {(outlineShare * 100).toFixed(1)}% of the image.</span>
+            </div>
+          </motion.div>
+        )}
 
         {/* GradCAM */}
         <motion.div
@@ -113,7 +138,7 @@ export default function GradCAMCard({ originalImage, gradcamImage }) {
             )}
           </div>
           <div className="gradcam-panel-footer">
-            <span className="panel-note">Red raised the score most. It is not a tumor outline.</span>
+            <span className="panel-note">Red raised the score most. It is not an outline.</span>
             {gradcamSrc && (
               <button className="btn btn-ghost btn-sm" onClick={downloadGradcam} id="download-gradcam-btn">
                 <Download size={12} />
@@ -142,7 +167,7 @@ export default function GradCAMCard({ originalImage, gradcamImage }) {
           id="zoom-modal-overlay"
         >
           <motion.img
-            src={zoomed === 'original' ? originalImage : gradcamSrc}
+            src={zoomedSrc}
             alt="Zoomed view"
             className="zoom-modal-image"
             initial={{ scale: 0.8 }}

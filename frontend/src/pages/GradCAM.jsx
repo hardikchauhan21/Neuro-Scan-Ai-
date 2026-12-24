@@ -66,6 +66,8 @@ export default function GradCAM() {
           <GradCAMCard
             originalImage={currentPrediction.imagePreview}
             gradcamImage={currentPrediction.gradcamImage}
+                    outlineImage={currentPrediction.outlineImage}
+                    outlineShare={currentPrediction.outlineShare}
           />
         </motion.div>
       ) : (

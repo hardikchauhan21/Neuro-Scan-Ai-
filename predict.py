@@ -9,6 +9,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--image", type=Path, required=True)
     ap.add_argument("--heatmap", type=Path, help="save the Grad-CAM overlay here")
+    ap.add_argument("--outline", type=Path, help="save the scan with the suspected tumor outlined here")
     args = ap.parse_args()
     try:
         result = Predictor().analyse(read_scan(args.image.read_bytes(), args.image.name))
@@ -19,6 +20,10 @@ def main():
         print("Low confidence: needs review.")
     if args.heatmap:
         result.heatmap.save(args.heatmap)
+    if args.outline and result.outline:
+        result.outline.save(args.outline)
+    elif args.outline:
+        print("No tumor was outlined, so no outline was saved.")
 
 
 if __name__ == "__main__":

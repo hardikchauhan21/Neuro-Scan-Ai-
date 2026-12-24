@@ -6,7 +6,7 @@ import { useModelInfo } from '../context/ModelInfoContext'
 import './PredictionCard.css'
 
 export default function PredictionCard({ result }) {
-  const { prediction, confidence, normalProb, tumorProb, inferenceTime, fileName, organ, needsReview, requestId } = result
+  const { prediction, confidence, normalProb, tumorProb, inferenceTime, fileName, organ, needsReview, networksDisagree, requestId } = result
   const { evaluation } = useModelInfo()
   const measured = evaluation?.test?.[organ]
   const organName = organ === 'brain' ? 'Brain MRI' : 'Breast ultrasound'
@@ -36,7 +36,7 @@ export default function PredictionCard({ result }) {
     const rows = [
       ['File Name',       fileName || 'Unknown'],
       ['Date',            new Date().toLocaleString()],
-      ['Model output',    needsReview ? `${prediction} (low confidence, needs review)` : prediction],
+      ['Model output',    needsReview ? `${prediction} (needs review)` : prediction],
       ['Scan type',       organName],
       ['Confidence',      `${(confidence * 100).toFixed(2)}%`],
       ['Normal Prob.',    `${(normalProb * 100).toFixed(2)}%`],
@@ -91,7 +91,7 @@ export default function PredictionCard({ result }) {
           </h2>
           <p className="diagnosis-sub">
             {needsReview
-              ? 'The model is less than 90% confident. Treat this as unanswered.'
+              ? `${networksDisagree ? 'The two networks disagree.' : 'The model is less than 90% confident.'} Treat this as unanswered.`
               : 'Model output only. A doctor must confirm it.'}
           </p>
           <span className={`badge ${needsReview ? 'badge-warning' : 'badge-cyan'}`} style={{ marginTop: 6, display: 'inline-flex' }}>

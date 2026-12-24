@@ -9,6 +9,7 @@ import math
 import nibabel as nib
 import numpy as np
 import pytest
+import torch
 from PIL import Image
 
 from src import settings
@@ -51,6 +52,19 @@ def test_scan_gets_a_complete_answer(client, open_guard):
     assert body["needs_review"] == (body["confidence"] < settings.REVIEW_BELOW)
     assert body["request_id"] == response.headers["X-Request-ID"]
     assert body["gradcam_image"]
+
+
+@pytest.mark.parametrize("tumor, outlined", [(True, True), (True, False), (False, True), (False, False)])
+def test_disagreeing_networks_are_marked_for_review(
+        client, predictor, open_guard, monkeypatch, tumor, outlined):
+    sure = torch.tensor([-50.0, 50.0] if tumor else [50.0, -50.0])
+    monkeypatch.setitem(predictor.model.classifier[1]._parameters, "bias", torch.nn.Parameter(sure))
+    monkeypatch.setitem(predictor.outliner.outline._parameters, "bias", torch.nn.Parameter(
+        torch.tensor([1e3 if outlined else -1e3])))
+    body = post(client, "scan.png", png()).json()
+    assert body["prediction"] == ("Tumor" if tumor else "Normal")
+    assert bool(body["outline_image"]) == (body["outline_share"] > 0) == outlined
+    assert body["networks_disagree"] == body["needs_review"] == (tumor != outlined)
 
 
 def test_low_confidence_is_marked_for_review(client, open_guard, monkeypatch):

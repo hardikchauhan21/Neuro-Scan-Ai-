@@ -12,3 +12,4 @@ lint:
 evaluate:  # needs merged_dataset/ and the original Datasets/ with masks
 	python scripts/fit_guard.py && python evaluate.py
 	python scripts/evaluate_gradcam.py && python scripts/evaluate_erasure.py
+	python scripts/evaluate_outline.py

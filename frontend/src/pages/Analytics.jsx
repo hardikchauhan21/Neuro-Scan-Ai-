@@ -35,11 +35,12 @@ export default function Analytics() {
     )
   }
 
-  const { test, gradcam, comparison } = evaluation
+  const { test, gradcam, comparison, outlines, second_opinion: opinion } = evaluation
   const { tn, fp, fn, tp } = test.all.confusion_matrix
   const { original, counterfactual: served } = comparison ?? {}
   // "shift" is the way of covering a tumor that training never used, so it is the fair test.
   const covered = (model, organ) => model.erasure.shift[organ].still_tumor_after_erasing_tumor
+  const missed = (rule) => opinion.brain[rule].tumors_called_normal + opinion.breast[rule].tumors_called_normal
   const kpis = [
     ['Test accuracy', percent(test.all.accuracy), `${test.all.n} scans`],
     ['Brain MRI', percent(test.brain.accuracy), `${test.brain.n} scans`],
@@ -51,6 +52,10 @@ export default function Analytics() {
       `With the tumor covered up, it still said "Tumor" for ${percent(covered(original, 'brain'), 0)} of brain scans. This model does so for ${percent(covered(served, 'brain'), 0)}. That is better, not perfect.`],
     ['Tumors are missed',
       `${fn} of ${fn + tp} tumor scans were called normal. Never use this app to rule a tumor out.`],
+    outlines && ['The outline is a guess',
+      `It overlaps the doctor-drawn one with a Dice score of ${outlines.brain.mean_dice.toFixed(2)} for brain and ${outlines.breast.mean_dice.toFixed(2)} for breast scans, where 1 is a perfect match. It also marks something in ${percent(outlines.breast.drawn_on_healthy_scans, 0)} of healthy breast scans.`],
+    opinion && ['Two networks have to agree',
+      `If they don't, the scan is marked for review. That cuts tumors wrongly cleared from ${missed('before')} to ${missed('with_second_opinion')}.`],
     gradcam && ['A heatmap is not an outline',
       `Its hottest point is inside the doctor-drawn outline for ${percent(gradcam.brain.hottest_pixel_in_tumor, 0)} of brain scans and ${percent(gradcam.breast.hottest_pixel_in_tumor, 0)} of breast scans.`],
     ['Accuracy alone flatters the model',
@@ -65,6 +70,7 @@ export default function Analytics() {
     ['Still says "Tumor" with the tumor covered, brain', (m) => covered(m, 'brain')],
     ['Still says "Tumor" with the tumor covered, breast', (m) => covered(m, 'breast')],
     ['Heatmap peak inside the tumor, brain', (m) => m.heatmap.brain.hottest_pixel_in_tumor],
+    ['Heatmap peak inside the tumor, breast', (m) => m.heatmap.breast.hottest_pixel_in_tumor],
   ]
 
   return (

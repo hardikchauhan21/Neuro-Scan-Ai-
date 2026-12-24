@@ -115,12 +115,14 @@ export default function Upload() {
                   <div className="section-header">
                     <h2 className="section-title">
                       <Flame size={18} />
-                      GradCAM Visualization
+                      Where the networks looked
                     </h2>
                   </div>
                   <GradCAMCard
                     originalImage={result.imagePreview}
                     gradcamImage={result.gradcamImage}
+                    outlineImage={result.outlineImage}
+                    outlineShare={result.outlineShare}
                   />
                 </div>
               </motion.div>

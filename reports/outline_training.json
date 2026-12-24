@@ -1,0 +1,12 @@
+{
+  "training_scans": 3387,
+  "validation_scans": 461,
+  "epochs": 6,
+  "covered_by": [
+    "telea",
+    "ns",
+    "mirror",
+    "donor"
+  ],
+  "validation_dice": 0.7821
+}

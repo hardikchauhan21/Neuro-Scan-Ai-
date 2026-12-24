@@ -19,7 +19,7 @@ const steps = [
 const limits = [
   'It is a student research project, not a medical device, and it has never been tested in a clinic.',
   'It learned from two public datasets. Scans from another hospital or scanner may give wrong answers.',
-  'A heatmap shows which areas raised the score. It does not outline a tumor.',
+  'When it suspects a tumor, the model draws its own outline. The outline can be wrong, and a heatmap is not an outline.',
   'Upload public or anonymised scans only. Files are not kept after the answer.',
 ]
 

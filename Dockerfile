@@ -13,7 +13,7 @@ ARG TORCH_INDEX=https://download.pytorch.org/whl/cpu
 RUN pip install torch==2.16.0 torchvision==0.29.2 --index-url $TORCH_INDEX
 COPY requirements.txt ./
 RUN pip install -r requirements.txt
-COPY api.py best_model.pth guard.npz ./
+COPY api.py best_model.pth outline_model.pth guard.npz ./
 COPY models ./models
 COPY src ./src
 COPY reports/evaluation.json ./reports/

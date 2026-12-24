@@ -107,9 +107,10 @@ def main():
     if COMPARISON.exists():
         report["comparison"] = json.loads(COMPARISON.read_text())
     OUT.parent.mkdir(exist_ok=True)
-    if OUT.exists():  # keep the sections written by scripts/evaluate_gradcam.py and _erasure.py
+    if OUT.exists():  # keep the sections written by scripts/evaluate_*.py
         old = json.loads(OUT.read_text())
-        report |= {k: old[k] for k in ("gradcam", "erasure") if k in old}
+        others = ("gradcam", "erasure", "outlines", "second_opinion", "outliner_own_answer")
+        report |= {k: old[k] for k in others if k in old}
     OUT.write_text(json.dumps(report, indent=2) + "\n")
 
     for name, m in report["test"].items():
