@@ -1,6 +1,7 @@
 *
 !api.py
 !best_model.pth
+!outline_model.pth
 !guard.npz
 !requirements.txt
 !models/*.py
